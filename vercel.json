@@ -1,8 +1,6 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/landing-page/index.html" },
-    { "source": "/flash-luxe", "destination": "/landing-page/index.html" },
+    { "source": "/flash-luxe", "destination": "/index.html" },
     { "source": "/privacy", "destination": "/landing-page/privacy/index.html" },
     { "source": "/refund", "destination": "/landing-page/refund/index.html" },
     { "source": "/terms", "destination": "/landing-page/terms/index.html" },
