@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  doc-page:not(:defined){visibility:hidden}
+  body{margin:0}
+  a{color:#85591F}
+  a:hover{color:#85591F}
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  * { animation-delay: -99s !important; animation-duration: .001s !important;
+      animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+      animation-play-state: running !important; transition-duration: 0s !important; }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;overflow-x:hidden;max-width:100%}
+  doc-page{max-width:100%!important}
+  table{max-width:100%}
+  @media (max-width:720px){
+    table{display:block;overflow-x:auto}
+    ul[style*="columns:2"]{columns:1!important}
+    div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+    h1{font-size:28px!important}
+  }
+</style>
+<script src="./doc-page.js"></script>
+</helmet>
+
+<doc-page margin="0.6in">
+
+<div style="font-family:'Cormorant Garamond',serif;color:{{ theme.ink }};background:{{ theme.pageBg }};--gold:{{ theme.gold }};--card-bg:{{ theme.cardBg }};--rule:{{ theme.rule }};--sub:{{ theme.sub }};--kicker:{{ theme.kicker }};">
+
+  <div style="max-width:920px;margin:0 auto;padding:{{ heroPad }};text-align:center;">
+    <div style="font-size:12px;letter-spacing:5px;color:var(--kicker);text-transform:uppercase;margin-bottom:22px;">PSPL Wedding Presents</div>
+    <div style="font-family:'Playfair Display',serif;font-size:{{ heroFont }};letter-spacing:{{ heroLetter }};color:var(--gold);font-weight:600;line-height:1;">FLASH LUXE</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:6px;text-transform:uppercase;color:var(--sub);margin-top:16px;">Luxury Wedding Toolkit</div>
+    <div style="width:70px;height:1px;background:var(--gold);margin:28px auto;"></div>
+    <p style="font-size:18px;line-height:1.7;color:var(--ink);max-width:600px;margin:0 auto;font-style:italic;">
+      Eight guides, one framework, and every script you need to plan a luxury Indian wedding with total clarity — designed by Pankhury Sharma Private Limited.
+    </p>
+  </div>
+
+  <div style="max-width:1040px;margin:0 auto;padding:0 20px 40px;">
+    <div style="display:grid;grid-template-columns:{{ gridCols }};gap:22px;">
+
+      <div style="break-inside:avoid;padding:26px 24px;background:var(--card-bg);border:1px solid var(--rule);">
+        <div style="font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">MODULE 01</div>
+        <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:8px;">Luxury Vendor Script Kit</div>
+        <p style="font-size:15px;line-height:1.5;color:var(--sub);margin:0;">The exact words to use with every wedding vendor — from first call to final payment.</p>
+      </div>
+
+      <div style="break-inside:avoid;padding:26px 24px;background:var(--card-bg);border:1px solid var(--rule);">
+        <div style="font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">MODULE 02</div>
+        <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:8px;">Wedding Planning Quickstart Guide</div>
+        <p style="font-size:15px;line-height:1.5;color:var(--sub);margin:0;">The 4-phase planning framework PSPL uses for every luxury Indian wedding.</p>
+      </div>
+
+      <div style="break-inside:avoid;padding:26px 24px;background:var(--card-bg);border:1px solid var(--rule);">
+        <div style="font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">MODULE 03</div>
+        <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:8px;">Ritual Cheat Sheets</div>
+        <p style="font-size:15px;line-height:1.5;color:var(--sub);margin:0;">What happens, why, and who needs to be where — for every major function.</p>
+      </div>
+
+      <div style="break-inside:avoid;padding:26px 24px;background:var(--card-bg);border:1px solid var(--rule);">
+        <div style="font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">MODULE 04</div>
+        <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:8px;">Invitation Wording Kit</div>
+        <p style="font-size:15px;line-height:1.5;color:var(--sub);margin:0;">6 complete invitation templates across register, religion, and relationship.</p>
+      </div>
+
+      <div style="break-inside:avoid;padding:26px 24px;background:var(--card-bg);border:1px solid var(--rule);">
+        <div style="font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">MODULE 05</div>
+        <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:8px;">AI Wedding Prompt Pack</div>
+        <p style="font-size:15px;line-height:1.5;color:var(--sub);margin:0;">29 tested prompts for ChatGPT, Claude, or Gemini — for every planning situation.</p>
+      </div>
+
+      <div style="break-inside:avoid;padding:26px 24px;background:var(--card-bg);border:1px solid var(--rule);">
+        <div style="font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">MODULE 06</div>
+        <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:8px;">Luxury Color Palettes</div>
+        <p style="font-size:15px;line-height:1.5;color:var(--sub);margin:0;">Six signature palettes with florals, lighting, and linen direction for every setting.</p>
+      </div>
+
+      <div style="break-inside:avoid;padding:26px 24px;background:var(--card-bg);border:1px solid var(--rule);">
+        <div style="font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">MODULE 07</div>
+        <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:8px;">2-Day Destination Wedding Timeline</div>
+        <p style="font-size:15px;line-height:1.5;color:var(--sub);margin:0;">Hour-by-hour schedule and vendor run sheet across two full wedding days.</p>
+      </div>
+
+      <div style="break-inside:avoid;padding:26px 24px;background:var(--card-bg);border:1px solid var(--rule);">
+        <div style="font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">MODULE 08</div>
+        <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;margin-bottom:8px;">Wedding Budget Calculator</div>
+        <p style="font-size:15px;line-height:1.5;color:var(--sub);margin:0;">Live allocation calculator plus a vendor payment tracker for every milestone.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="border-top:1px solid var(--rule);padding:26px 20px 4px;text-align:center;">
+    <div style="font-family:'Playfair Display',serif;font-size:15px;letter-spacing:3px;color:var(--gold);margin-bottom:6px;">PSPL WEDDING</div>
+    <div style="font-size:13px;letter-spacing:1px;color:var(--sub);">Pankhury Sharma Private Limited &nbsp;·&nbsp; psplweddings.com &nbsp;·&nbsp; @psplweddings &nbsp;·&nbsp; CIN U93090UP2020PTC139611</div>
+  </div>
+
+</div>
+</doc-page>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;theme&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Rose Gold&quot;, &quot;options&quot;: [&quot;Rose Gold&quot;, &quot;Palace Midnight&quot;, &quot;Pink City&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Look &amp; Feel&quot;},
+  &quot;layout&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Two-Column Grid&quot;, &quot;options&quot;: [&quot;Two-Column Grid&quot;, &quot;Single-Column List&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Look &amp; Feel&quot;},
+  &quot;coverScale&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Grand&quot;, &quot;options&quot;: [&quot;Grand&quot;, &quot;Compact&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Look &amp; Feel&quot;}
+}">class Component extends DCLogic {
+  themes = {
+    'Rose Gold': { pageBg: '#F3E4D7', cardBg: '#FBF1E6', gold: '#C08A5C', ink: '#2B2118', sub: '#5B4C3E', kicker: '#C08A5C', rule: 'rgba(192,138,92,0.4)' },
+    'Palace Midnight': { pageBg: '#241536', cardBg: '#33224F', gold: '#C9A84C', ink: '#F1E9D8', sub: '#C9BBDD', kicker: '#C9A84C', rule: 'rgba(201,168,76,0.35)' },
+    'Pink City': { pageBg: '#FFF0F5', cardBg: '#FFFFFF', gold: '#8B1A4A', ink: '#4A1A35', sub: '#8B1A4A', kicker: '#C4507A', rule: 'rgba(139,26,74,0.28)' }
+  };
+
+  renderVals() {
+    const themeName = this.props.theme ?? 'Rose Gold';
+    const layout = this.props.layout ?? 'Two-Column Grid';
+    const coverScale = this.props.coverScale ?? 'Grand';
+    const theme = this.themes[themeName] || this.themes['Rose Gold'];
+    const compact = coverScale === 'Compact';
+
+    return {
+      theme,
+      gridCols: layout === 'Single-Column List' ? '1fr' : 'repeat(2,1fr)',
+      heroFont: compact ? '36px' : '60px',
+      heroLetter: compact ? '5px' : '9px',
+      heroPad: compact ? '10px 20px 20px' : '20px 20px 40px'
+    };
+  }
+}
+</script>
+</body>
+</html>

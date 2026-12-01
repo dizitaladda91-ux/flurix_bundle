@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  doc-page:not(:defined){visibility:hidden}
+  body{margin:0}
+  a{color:#85591F}
+  a:hover{color:#85591F}
+  table{border-collapse:collapse;width:100%}
+  th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#85591F;padding:8px 10px;border-bottom:2px solid #C08A5C;background:#F3E4D7;}
+  td{padding:8px 10px;border-bottom:1px solid rgba(192,138,92,0.25);color:#2B2118;font-size:15px;vertical-align:top;}
+  input.flx{font-family:'Cormorant Garamond',serif;font-size:15px;color:#2B2118;background:transparent;border:none;border-bottom:1px solid #C08A5C;padding:2px 4px;width:100%;box-sizing:border-box;}
+  input.flx:focus{outline:none;border-bottom:1px solid #C08A5C;}
+
+  *{box-sizing:border-box}
+  html,body{margin:0;overflow-x:hidden;max-width:100%}
+  doc-page{max-width:100%!important}
+  table{max-width:100%}
+  @media (max-width:720px){
+    table{display:block;overflow-x:auto}
+    ul[style*="columns:2"]{columns:1!important}
+    div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+    h1{font-size:28px!important}
+  }
+</style>
+<script src="./doc-page.js"></script>
+</helmet>
+
+<doc-page margin="0.75in">
+
+<div slot="header" style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid rgba(192,138,92,0.4);font-family:'Cormorant Garamond',serif;">
+  <span style="display:flex;align-items:baseline;gap:14px;"><a href="FlashLuxe%20Bundle.dc.html" style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:#5B4C3E;">← Hub</a><span style="font-family:'Playfair Display',serif;font-size:14px;letter-spacing:3px;font-weight:600;color:#85591F;">FLASH LUXE</span></span>
+  <span style="font-size:11px;letter-spacing:2px;color:#5B4C3E;text-transform:uppercase;">Wedding Budget Calculator</span>
+</div>
+
+<div slot="footer" style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(192,138,92,0.4);font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:0.5px;color:#5B4C3E;">
+  <span>Pankhury Sharma Private Limited · psplweddings.com · @psplweddings</span>
+  <span>PSPL WEDDING</span>
+</div>
+
+<div style="font-family:'Cormorant Garamond',serif;color:#2B2118;background:#FBF1E6;">
+
+  <div style="text-align:center;padding:30px 0 26px;">
+    <div style="font-size:12px;letter-spacing:4px;color:#85591F;text-transform:uppercase;margin-bottom:16px;">PSPL Flash Luxe Bundle · Module 08</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:38px;font-weight:600;margin:0 0 12px;">Wedding Budget Calculator</h1>
+    <p style="font-size:19px;font-style:italic;color:#5B4C3E;max-width:520px;margin:0 auto;">Enter your total budget and guest count — allocations update instantly, based on PSPL's real allocation model.</p>
+  </div>
+  <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(192,138,92,0.6),transparent);margin-bottom:30px;"></div>
+
+  <div style="display:flex;gap:40px;justify-content:center;margin-bottom:34px;flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div style="font-size:11px;letter-spacing:2px;color:#85591F;text-transform:uppercase;margin-bottom:6px;">Total Wedding Budget (₹)</div>
+      <input class="flx" style="text-align:center;font-size:22px;font-family:'Playfair Display',serif;width:220px;" type="number" value="{{ totalBudget }}" onChange="{{ onTotalChange }}"/>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:11px;letter-spacing:2px;color:#85591F;text-transform:uppercase;margin-bottom:6px;">Guest Count</div>
+      <input class="flx" style="text-align:center;font-size:22px;font-family:'Playfair Display',serif;width:160px;" type="number" value="{{ guestCount }}" onChange="{{ onGuestChange }}"/>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:11px;letter-spacing:2px;color:#85591F;text-transform:uppercase;margin-bottom:6px;">Per-Head Cost</div>
+      <div style="font-size:22px;font-family:'Playfair Display',serif;color:#2B2118;padding:2px 4px;">₹{{ perHeadDisplay }}</div>
+    </div>
+  </div>
+
+  <table style="margin-bottom:10px;">
+    <thead>
+      <tr>
+        <th style="width:34%;">Category</th>
+        <th style="width:12%;">Allocated %</th>
+        <th style="width:18%;">Allocated (₹)</th>
+        <th style="width:18%;">Actual Spend (₹)</th>
+        <th style="width:18%;">Variance (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <sc-for list="{{ rows }}" as="row" hint-placeholder-count="11">
+        <tr>
+          <td>{{ row.name }}</td>
+          <td>{{ row.pctDisplay }}</td>
+          <td>₹{{ row.allocatedDisplay }}</td>
+          <td><input class="flx" type="number" value="{{ row.actual }}" onChange="{{ row.onActualChange }}"/></td>
+          <td style="color:{{ row.varianceColor }};">₹{{ row.varianceDisplay }}</td>
+        </tr>
+      </sc-for>
+      <tr>
+        <td style="font-weight:600;">TOTAL</td>
+        <td></td>
+        <td style="font-weight:600;">₹{{ totalAllocatedDisplay }}</td>
+        <td style="font-weight:600;">₹{{ totalActualDisplay }}</td>
+        <td style="font-weight:600;color:{{ totalVarianceColor }};">₹{{ totalVarianceDisplay }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:#5B4C3E;margin:6px 0 0;">Allocation percentages reflect PSPL's standard model for a luxury Indian wedding. Adjust actual spend as vendor quotes come in — variance updates automatically.</p>
+
+  <h2 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;border-bottom:2px solid rgba(192,138,92,0.5);padding-bottom:8px;margin:40px 0 16px;break-before:page;">Vendor Payment Tracker</h2>
+  <p style="font-size:16px;line-height:1.6;color:#2B2118;margin:0 0 14px;">Track quotes and milestone payments — 40% on signing, 40% two weeks before, 20% on completion is PSPL's standard structure.</p>
+  <table>
+    <thead>
+      <tr><th style="width:16%;">Vendor Type</th><th style="width:16%;">Vendor Name</th><th style="width:11%;">Total Quote</th><th style="width:11%;">Advance Paid</th><th style="width:12%;">2nd Milestone</th><th style="width:11%;">Final Due</th><th style="width:12%;">Balance Remaining</th><th style="width:11%;">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Venue</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Catering</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Main Photographer</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Videographer</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Décor (Mandap + Stage)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Décor (Florals)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Entertainment (Sangeet)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Entertainment (Wedding)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Transportation</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Mehendi Artist(s)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>MUA — Bride</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Invitation Designer</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Tent / Structure</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Sound &amp; Lighting</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>Other</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <div style="text-align:center;margin-top:50px;padding-top:24px;border-top:1px solid rgba(192,138,92,0.4);">
+    <div style="font-family:'Playfair Display',serif;font-size:14px;letter-spacing:3px;color:#85591F;">PSPL WEDDING</div>
+    <div style="font-size:13px;color:#5B4C3E;margin-top:4px;">Pankhury Sharma Private Limited · psplweddings.com · @psplweddings</div>
+  </div>
+
+</div>
+</doc-page>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    totalBudget: 5000000,
+    guestCount: 200,
+    actuals: {}
+  };
+
+  categories = [
+    { key: 'venue', name: 'Venue (rental + minimum spends)', pct: 0.28 },
+    { key: 'catering', name: 'Catering (per head × guest count)', pct: 0.25 },
+    { key: 'decor', name: 'Décor (mandap, stage, florals, lighting)', pct: 0.18 },
+    { key: 'photo', name: 'Photography & Videography', pct: 0.08 },
+    { key: 'entertainment', name: 'Entertainment (band, DJ, performers)', pct: 0.06 },
+    { key: 'invites', name: 'Invitations & Stationery', pct: 0.02 },
+    { key: 'trousseau', name: "Bride's Trousseau & Grooming", pct: 0.04 },
+    { key: 'transport', name: 'Transportation & Guest Logistics', pct: 0.03 },
+    { key: 'accommodation', name: 'Accommodation (hosted nights)', pct: 0 },
+    { key: 'mehendi', name: 'Mehendi & Beauty', pct: 0.02 },
+    { key: 'misc', name: 'Miscellaneous / Contingency (10% rule)', pct: 0.04 }
+  ];
+
+  fmt(n) {
+    return Math.round(n || 0).toLocaleString('en-IN');
+  }
+
+  onTotalChange = (e) => {
+    const v = parseFloat(e.target.value) || 0;
+    this.setState({ totalBudget: v });
+  };
+
+  onGuestChange = (e) => {
+    const v = parseInt(e.target.value) || 0;
+    this.setState({ guestCount: v });
+  };
+
+  setActual = (key, e) => {
+    const v = parseFloat(e.target.value) || 0;
+    this.setState(s => ({ actuals: { ...s.actuals, [key]: v } }));
+  };
+
+  renderVals() {
+    const totalBudget = this.state.totalBudget || 0;
+    const guestCount = this.state.guestCount || 0;
+    let totalAllocated = 0, totalActual = 0;
+
+    const rows = this.categories.map(cat => {
+      const allocated = totalBudget * cat.pct;
+      const actual = this.state.actuals[cat.key] || 0;
+      const variance = allocated - actual;
+      totalAllocated += allocated;
+      totalActual += actual;
+      return {
+        name: cat.name,
+        pctDisplay: (cat.pct * 100).toFixed(0) + '%',
+        allocatedDisplay: this.fmt(allocated),
+        actual: actual || '',
+        onActualChange: (e) => this.setActual(cat.key, e),
+        varianceDisplay: this.fmt(Math.abs(variance)),
+        varianceColor: variance < 0 ? '#8B1A4A' : '#2B2118'
+      };
+    });
+
+    const totalVariance = totalAllocated - totalActual;
+
+    return {
+      totalBudget,
+      guestCount,
+      onTotalChange: this.onTotalChange,
+      onGuestChange: this.onGuestChange,
+      perHeadDisplay: this.fmt(guestCount ? totalBudget / guestCount : 0),
+      rows,
+      totalAllocatedDisplay: this.fmt(totalAllocated),
+      totalActualDisplay: this.fmt(totalActual),
+      totalVarianceDisplay: this.fmt(Math.abs(totalVariance)),
+      totalVarianceColor: totalVariance < 0 ? '#8B1A4A' : '#2B2118'
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlashLux — Luxury Wedding Toolkit by PSPL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --champagne: #F0E4D4;
+  --champagne-deep: #E8D5C0;
+  --blush: #F5EDE3;
+  --blush-dark: #EDD9C6;
+  --gold: #B8872A;
+  --gold-light: #D4A94C;
+  --gold-bright: #C9A84C;
+  --brown: #3D2B1F;
+  --brown-mid: #5C3D2E;
+  --brown-light: #8B6B50;
+  --muted: #A08060;
+  --white: #FEFAF6;
+  --rose: #D4A898;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--blush);
+  color: var(--brown);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── UTILITY ── */
+.serif { font-family: 'Cormorant Garamond', serif; }
+.gold { color: var(--gold); }
+.center { text-align: center; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(245, 237, 227, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(184,135,42,0.15);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.nav-sub {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: -3px;
+}
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--white);
+  padding: 10px 24px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--brown); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  background: linear-gradient(160deg, #F8EFE4 0%, #F0E2CE 50%, #EDD9C0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle radial glow */
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,169,76,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 10vw, 96px);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--brown-light);
+  margin-bottom: 32px;
+}
+
+.hero-hook {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--brown-mid);
+  max-width: 620px;
+  line-height: 1.5;
+  margin-bottom: 48px;
+}
+
+/* Product mockup visual */
+.hero-mockup {
+  width: 100%;
+  max-width: 560px;
+  height: 320px;
+  margin-bottom: 48px;
+  position: relative;
+}
+
+.mockup-box {
+  position: absolute;
+  left: 0; top: 20px;
+  width: 160px; height: 200px;
+  background: linear-gradient(135deg, #F2DBC8 0%, #E8C9A8 60%, #D4AF85 100%);
+  border-radius: 4px;
+  box-shadow: 8px 12px 40px rgba(90,50,20,0.18), inset 1px 1px 0 rgba(255,255,255,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mockup-box-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.mockup-box-sub {
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  color: var(--brown-light);
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.mockup-screen {
+  position: absolute;
+  right: 0; top: 0;
+  width: 340px; height: 220px;
+  background: linear-gradient(145deg, #F8F0E6 0%, #F0E4D0 100%);
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 20px 60px rgba(90,50,20,0.2);
+  overflow: hidden;
+  border: 1px solid rgba(184,135,42,0.2);
+}
+
+.mockup-screen-header {
+  background: linear-gradient(90deg, #F5E8D5 0%, #EDD9C0 100%);
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(184,135,42,0.15);
+  text-align: center;
+}
+
+.mockup-screen-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.mockup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 10px;
+}
+
+.mockup-card {
+  background: rgba(255,255,255,0.6);
+  border-radius: 3px;
+  height: 56px;
+  border: 1px solid rgba(184,135,42,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 6px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 4px 2px;
+}
+
+.mockup-card-icon { font-size: 14px; }
+
+.mockup-laptop-base {
+  position: absolute;
+  right: 0; bottom: 0;
+  width: 340px; height: 16px;
+  background: linear-gradient(180deg, #C0B0A0 0%, #A89080 100%);
+  border-radius: 0 0 4px 4px;
+}
+
+/* ── HERO CTAS ── */
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--white);
+  padding: 16px 36px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s;
+}
+.btn-primary:hover { background: var(--brown); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  padding: 16px 36px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  font-family: 'Jost', sans-serif;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.25s;
+}
+.btn-secondary:hover { background: var(--gold); color: var(--white); }
+
+.hero-note {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  margin: 0 auto;
+  max-width: 300px;
+}
+
+/* ── SECTION BASE ── */
+section {
+  padding: 80px 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 400;
+  color: var(--brown);
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section-body {
+  font-size: 14px;
+  color: var(--brown-light);
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 48px;
+  line-height: 1.8;
+}
+
+/* ── PROBLEM ── */
+.problem-section {
+  background: linear-gradient(160deg, #EDD9C0 0%, #E8D0B5 100%);
+  padding: 72px 24px;
+  text-align: center;
+}
+
+.problem-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.problem-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 4vw, 36px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--brown);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.problem-list {
+  list-style: none;
+  text-align: left;
+  max-width: 480px;
+  margin: 32px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.problem-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--brown-mid);
+  line-height: 1.5;
+}
+
+.problem-list li::before {
+  content: '—';
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── WHAT'S INSIDE ── */
+.inside-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.inside-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.7) 0%, rgba(248,240,228,0.5) 100%);
+  border: 1px solid rgba(184,135,42,0.18);
+  padding: 24px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.inside-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(90,50,20,0.1);
+}
+
+.inside-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: rgba(184,135,42,0.2);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.inside-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+
+.inside-card-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.inside-card-format {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+  background: rgba(184,135,42,0.1);
+  padding: 3px 8px;
+}
+
+/* ── COMING SOON STRIP ── */
+.coming-soon {
+  background: var(--brown);
+  color: var(--champagne);
+  padding: 48px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.coming-soon::before {
+  content: 'FULL OS';
+  position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.04);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.coming-soon-inner { max-width: 600px; margin: 0 auto; position: relative; }
+
+.cs-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+.cs-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 5vw, 46px);
+  font-weight: 300;
+  color: var(--champagne);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.cs-sub {
+  font-size: 13px;
+  color: rgba(240,228,212,0.7);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.cs-features {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.cs-feat {
+  font-size: 11px;
+  color: var(--gold-light);
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cs-feat::before { content: '✦'; font-size: 8px; }
+
+.waitlist-form {
+  display: flex;
+  gap: 0;
+  max-width: 440px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.waitlist-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(184,135,42,0.4);
+  border-right: none;
+  color: var(--champagne);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+.waitlist-input::placeholder { color: rgba(240,228,212,0.35); }
+.waitlist-input:focus { border-color: var(--gold-light); background: rgba(255,255,255,0.12); }
+
+.waitlist-btn {
+  padding: 14px 24px;
+  background: var(--gold);
+  color: var(--white);
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.waitlist-btn:hover { background: var(--gold-light); }
+
+.cs-note {
+  font-size: 10px;
+  color: rgba(240,228,212,0.4);
+  margin-top: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* ── FUNNEL / UPSELL ── */
+.funnel-section {
+  background: linear-gradient(160deg, #F0E4D4 0%, #EDD9C0 100%);
+  padding: 80px 24px;
+}
+
+.funnel-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.funnel-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+  position: relative;
+}
+
+.funnel-step {
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(184,135,42,0.15);
+  padding: 28px 20px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s;
+}
+.funnel-step:hover { transform: translateY(-3px); }
+
+.funnel-step.active {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.funnel-step.active .funnel-step-title,
+.funnel-step.active .funnel-step-price,
+.funnel-step.active .funnel-step-desc { color: var(--white); }
+.funnel-step.active .funnel-step-num { color: rgba(255,255,255,0.3); }
+
+.funnel-step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: rgba(184,135,42,0.2);
+  margin-bottom: 8px;
+}
+
+.funnel-step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--brown);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.funnel-step-price {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--gold);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.funnel-step.active .funnel-step-price { color: rgba(255,255,255,0.9); }
+
+.funnel-step-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.funnel-arrow {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: var(--gold-light);
+  z-index: 1;
+}
+
+/* ── PRICING / BUY ── */
+.buy-section {
+  text-align: center;
+  padding: 80px 24px;
+  background: var(--blush);
+}
+
+.price-card {
+  display: inline-block;
+  background: linear-gradient(145deg, #FFFAF4 0%, #F8EFE0 100%);
+  border: 1px solid rgba(184,135,42,0.25);
+  padding: 48px 56px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(90,50,20,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.price-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.price-badge {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 4px 16px;
+  margin-bottom: 20px;
+}
+
+.price-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--brown);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.price-tagline {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 28px;
+}
+
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.price-orig {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-bottom: 28px;
+}
+
+.price-includes {
+  text-align: left;
+  margin-bottom: 32px;
+}
+
+.price-include-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--brown-mid);
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(184,135,42,0.08);
+}
+.price-include-item:last-child { border-bottom: none; }
+.price-include-item::before {
+  content: '✦';
+  color: var(--gold-light);
+  font-size: 8px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.btn-buy {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: var(--gold);
+  color: var(--white);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.25s;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.btn-buy:hover { background: var(--brown); }
+
+.price-delivery {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* ── TESTIMONIALS placeholder ── */
+.testi-section {
+  padding: 60px 24px;
+  background: linear-gradient(160deg, #EDD9C0 0%, #E8D0B5 100%);
+  text-align: center;
+}
+
+.testi-inner { max-width: 700px; margin: 0 auto; }
+
+.testi-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 3vw, 30px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--brown);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.testi-name {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* ── GUARANTEE ── */
+.guarantee {
+  padding: 48px 24px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.guarantee-icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.guarantee-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--brown);
+  margin-bottom: 12px;
+}
+
+.guarantee-body {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ── PSPL AUTHORITY ── */
+.authority {
+  background: var(--brown);
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.authority-inner { max-width: 580px; margin: 0 auto; }
+
+.auth-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 300;
+  color: var(--champagne);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.auth-body {
+  font-size: 13px;
+  color: rgba(240,228,212,0.65);
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.auth-cred {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+/* ── FAQ ── */
+.faq-section {
+  padding: 72px 24px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(184,135,42,0.15);
+  padding: 20px 0;
+  cursor: pointer;
+}
+
+.faq-q {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  color: var(--brown);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.faq-toggle {
+  color: var(--gold);
+  font-size: 20px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+.faq-a {
+  font-size: 13px;
+  color: var(--brown-light);
+  line-height: 1.8;
+  margin-top: 12px;
+  display: none;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ── FOOTER ── */
+footer {
+  background: #2A1E14;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.footer-legal {
+  font-size: 10px;
+  color: rgba(240,228,212,0.3);
+  letter-spacing: 0.1em;
+  line-height: 1.9;
+  margin-top: 12px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240,228,212,0.35);
+  text-decoration: none;
+}
+.footer-link:hover { color: var(--gold-light); }
+
+/* ── STICKY BUY BAR (mobile) ── */
+.sticky-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--brown);
+  padding: 12px 20px;
+  z-index: 200;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 2px solid var(--gold);
+}
+
+.sticky-bar-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  color: var(--champagne);
+}
+
+.sticky-bar-price { color: var(--gold-light); }
+
+.sticky-bar-btn {
+  background: var(--gold);
+  color: var(--white);
+  padding: 10px 24px;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-cta { display: none; }
+  .funnel-steps { grid-template-columns: repeat(2, 1fr); }
+  .funnel-arrow { display: none; }
+  .price-card { padding: 36px 28px; }
+  .hero-mockup { display: none; }
+  .sticky-bar { display: flex; }
+  .buy-section { padding-bottom: 100px; }
+  section { padding: 56px 20px; }
+}
+
+@media (max-width: 480px) {
+  .funnel-steps { grid-template-columns: 1fr; }
+  .waitlist-form { flex-direction: column; }
+  .waitlist-input { border-right: 1px solid rgba(184,135,42,0.4); border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="nav-logo">FlashLux</div>
+    <div class="nav-sub">by Pankhury Sharma Private Limited</div>
+  </div>
+  <a class="nav-cta" href="#buy">Get Instant Access — ₹999</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Introducing</div>
+  <div class="hero-title">FlashLux</div>
+  <div class="hero-subtitle">Luxury Wedding Toolkit</div>
+
+  <!-- Product mockup (CSS-drawn, no images needed) -->
+  <div class="hero-mockup">
+    <div class="mockup-box">
+      <div class="mockup-box-title">FlashLux</div>
+      <div style="height:1px;background:rgba(184,135,42,0.3);width:60%;"></div>
+      <div class="mockup-box-sub">Luxury Wedding<br>Toolkit</div>
+    </div>
+    <div class="mockup-screen">
+      <div class="mockup-screen-header">
+        <div class="mockup-screen-logo">FlashLux · Luxury Wedding Toolkit</div>
+      </div>
+      <div class="mockup-grid">
+        <div class="mockup-card"><div class="mockup-card-icon">📋</div>Timeline</div>
+        <div class="mockup-card"><div class="mockup-card-icon">💰</div>Budget</div>
+        <div class="mockup-card"><div class="mockup-card-icon">🎨</div>Palette</div>
+        <div class="mockup-card"><div class="mockup-card-icon">🤝</div>Vendors</div>
+        <div class="mockup-card"><div class="mockup-card-icon">📜</div>Rituals</div>
+        <div class="mockup-card"><div class="mockup-card-icon">✉️</div>Invites</div>
+        <div class="mockup-card"><div class="mockup-card-icon">🤖</div>AI Prompts</div>
+        <div class="mockup-card"><div class="mockup-card-icon">📖</div>Scripts</div>
+      </div>
+    </div>
+    <div class="mockup-laptop-base"></div>
+  </div>
+
+  <p class="hero-hook">Plan your entire Indian luxury destination wedding — without hiring a ₹25 lakh planner.</p>
+
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#buy">Download Now — ₹999</a>
+    <a class="btn-secondary" href="#coming-soon">Join the Full OS Waitlist</a>
+  </div>
+  <p class="hero-note">Instant delivery via Google Drive · 8 professional tools · No subscription</p>
+</div>
+
+<!-- PROBLEM -->
+<div class="problem-section">
+  <div class="problem-inner">
+    <p class="section-eyebrow">Why FlashLux Exists</p>
+    <p class="problem-quote">"The information you need to plan your wedding has always existed. Your planner just wasn't going to share it until you signed."</p>
+    <ul class="problem-list">
+      <li>Most couples sign ₹5–15 lakh contracts without knowing what questions to ask</li>
+      <li>Vendors charge more when you don't know the right numbers to push back with</li>
+      <li>Rituals are rushed or skipped because nobody planned for them properly</li>
+      <li>The hospitality experience falls apart because logistics were never designed</li>
+      <li>The "luxury" feeling disappears the moment one vendor underdelivers</li>
+    </ul>
+  </div>
+</div>
+
+<!-- WHAT'S INSIDE -->
+<section id="inside">
+  <p class="section-eyebrow">What's Inside</p>
+  <h2 class="section-title">8 Professional Tools.<br>Everything You Need to Begin.</h2>
+  <p class="section-body">Every file built from real wedding executions by PSPL. Not templates designed to look useful — tools designed to work.</p>
+
+  <div class="inside-grid">
+    <div class="inside-card">
+      <div class="inside-card-num">01</div>
+      <div class="inside-card-format">PDF</div>
+      <div class="inside-card-title">Luxury Vendor Script Kit</div>
+      <div class="inside-card-desc">7 scripts for every vendor conversation — venue, caterer, photography, décor, entertainment, payment terms, final confirmation. Plus the vendor red flag checklist.</div>
+    </div>
+    <div class="inside-card">
+      <div class="inside-card-num">02</div>
+      <div class="inside-card-format">PDF</div>
+      <div class="inside-card-title">Wedding Planning Quickstart Guide</div>
+      <div class="inside-card-desc">The 4-phase planning framework. The 12 decisions that must come first. A responsibility map so you know who owns what.</div>
+    </div>
+    <div class="inside-card">
+      <div class="inside-card-num">03</div>
+      <div class="inside-card-format">PDF</div>
+      <div class="inside-card-title">Ritual Cheat Sheets</div>
+      <div class="inside-card-desc">7 functions — Mehendi, Haldi, Sangeet, Baraat, Phere, Reception, Vidai. Full sequence, what goes wrong, and PSPL's notes from real weddings.</div>
+    </div>
+    <div class="inside-card">
+      <div class="inside-card-num">04</div>
+      <div class="inside-card-format">PDF</div>
+      <div class="inside-card-title">Invitation Wording Kit</div>
+      <div class="inside-card-desc">6 complete templates — Traditional, Contemporary English, Bilingual, Destination, Reception-only, WhatsApp broadcast — plus RSVP scripts.</div>
+    </div>
+    <div class="inside-card">
+      <div class="inside-card-num">05</div>
+      <div class="inside-card-format">PDF</div>
+      <div class="inside-card-title">AI Wedding Prompt Pack</div>
+      <div class="inside-card-desc">40+ tested prompts for ChatGPT, Claude, and Gemini. Budget, vendor briefs, guest experience, timelines, problem-solving, and emotional planning.</div>
+    </div>
+    <div class="inside-card">
+      <div class="inside-card-num">06</div>
+      <div class="inside-card-format">PDF</div>
+      <div class="inside-card-title">Luxury Colour Palettes</div>
+      <div class="inside-card-desc">6 full palettes — Palace Midnight, Udaipur Sunset, Mogul Forest, Ivory North, Pink City, Coastal Midnight. HEX swatches + décor, floral, and linen direction.</div>
+    </div>
+    <div class="inside-card">
+      <div class="inside-card-num">07</div>
+      <div class="inside-card-format">XLSX</div>
+      <div class="inside-card-title">2-Day Destination Wedding Timeline</div>
+      <div class="inside-card-desc">Day 1 and Day 2 sheets, Vendor Run Sheet, and a Customise Here tab. All time-stamped. Built for a real 2-day destination wedding execution.</div>
+    </div>
+    <div class="inside-card">
+      <div class="inside-card-num">08</div>
+      <div class="inside-card-format">XLSX</div>
+      <div class="inside-card-title">Budget Calculator</div>
+      <div class="inside-card-desc">Live formula-linked budget overview by category (% → ₹). Vendor payment tracker with milestone columns. Enter your total budget and everything recalculates.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMING SOON — FULL OS -->
+<div class="coming-soon" id="coming-soon">
+  <div class="coming-soon-inner">
+    <div class="cs-eyebrow">Coming Next</div>
+    <h2 class="cs-title">FlashLux Full OS<br>The Luxury Wedding Operating System</h2>
+    <p class="cs-sub">The complete build — 60+ tools, full ritual library for every Hindu function, guest management, bride and groom planners, AI prompt packs, Canva templates, GoodNotes version, and PSPL's private 8-year knowledge vault. Everything the Starter contains, multiplied.</p>
+
+    <div class="cs-features">
+      <span class="cs-feat">60+ Tools</span>
+      <span class="cs-feat">Full Ritual Library</span>
+      <span class="cs-feat">Guest OS</span>
+      <span class="cs-feat">AI Prompt Library</span>
+      <span class="cs-feat">PSPL Knowledge Vault</span>
+      <span class="cs-feat">Canva Templates</span>
+    </div>
+
+    <div class="waitlist-form">
+      <input class="waitlist-input" type="email" placeholder="your@email.com" id="waitlistEmail">
+      <button class="waitlist-btn" onclick="joinWaitlist()">Join Waitlist</button>
+    </div>
+    <p class="cs-note" id="waitlistMsg">Waitlist members get early access + 30% off at launch. No spam.</p>
+  </div>
+</div>
+
+<!-- FUNNEL / UPSELL CHAIN -->
+<div class="funnel-section">
+  <div class="funnel-inner">
+    <p class="section-eyebrow" style="text-align:center">The PSPL Path</p>
+    <h2 class="section-title">One Step Leads to the Next</h2>
+    <p class="section-body">FlashLux Starter is the beginning. Every product in this chain serves a different level of need — tools, guidance, strategy, or full service.</p>
+
+    <div class="funnel-steps">
+      <div class="funnel-step active">
+        <div class="funnel-step-num">01</div>
+        <div class="funnel-step-title">FlashLux Starter</div>
+        <div class="funnel-step-price">₹999</div>
+        <div class="funnel-step-desc">8 professional tools. Instant download. Start here.</div>
+        <div class="funnel-arrow">→</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-num">02</div>
+        <div class="funnel-step-title">Wedding Clarity Session</div>
+        <div class="funnel-step-price">₹7,999</div>
+        <div class="funnel-step-desc">Personalised budget map + vendor review + 30-min private call.</div>
+        <div class="funnel-arrow">→</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-num">03</div>
+        <div class="funnel-step-title">Private Consultation</div>
+        <div class="funnel-step-price">₹25–50K</div>
+        <div class="funnel-step-desc">90-min deep session. Vision map, full budget, vendor guidance.</div>
+        <div class="funnel-arrow">→</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-num">04</div>
+        <div class="funnel-step-title">Full PSPL Planning</div>
+        <div class="funnel-step-price">Custom</div>
+        <div class="funnel-step-desc">End-to-end luxury wedding design and direction. The real work.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<div class="testi-section">
+  <div class="testi-inner">
+    <p class="section-eyebrow">From the Community</p>
+    <p class="testi-quote">"The vendor script alone saved us from a décor disaster. We knew exactly what to ask — and exactly what to walk away from."</p>
+    <p class="testi-name">— Early Access Member, Delhi NCR</p>
+  </div>
+</div>
+
+<!-- BUY -->
+<div class="buy-section" id="buy">
+  <p class="section-eyebrow">Get Started Today</p>
+  <h2 class="section-title" style="margin-bottom:40px">FlashLux Starter</h2>
+
+  <div class="price-card">
+    <div class="price-badge">Limited Launch Pricing</div>
+    <div class="price-name">FlashLux</div>
+    <div class="price-tagline">Luxury Wedding Toolkit · Starter Edition</div>
+    <div class="price-amount">₹999</div>
+    <div class="price-orig">Value: ₹4,999+</div>
+
+    <div class="price-includes">
+      <div class="price-include-item">Luxury Vendor Script Kit (PDF)</div>
+      <div class="price-include-item">Wedding Planning Quickstart Guide (PDF)</div>
+      <div class="price-include-item">Ritual Cheat Sheets — all 7 functions (PDF)</div>
+      <div class="price-include-item">Invitation Wording Kit — 6 templates (PDF)</div>
+      <div class="price-include-item">AI Wedding Prompt Pack — 40+ prompts (PDF)</div>
+      <div class="price-include-item">Luxury Colour Palettes — 6 palettes (PDF)</div>
+      <div class="price-include-item">2-Day Destination Wedding Timeline (XLSX)</div>
+      <div class="price-include-item">Wedding Budget Calculator (XLSX)</div>
+    </div>
+
+    <a class="btn-buy" href="RAZORPAY_LINK_HERE" target="_blank">Download Now — ₹999</a>
+    <p class="price-delivery">Delivered instantly via Google Drive · No app required</p>
+  </div>
+
+  <div style="margin-top:32px; padding:20px; max-width:480px; margin-left:auto; margin-right:auto; border:1px solid rgba(184,135,42,0.2); text-align:left;">
+    <p style="font-size:11px;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;">Want personalised guidance?</p>
+    <p style="font-size:13px;color:var(--brown-light);margin-bottom:12px;line-height:1.6;">Book the Wedding Clarity Session — a personalised budget map, vendor review, and a 30-minute private call with the PSPL team.</p>
+    <a href="CLARITY_RAZORPAY_LINK" style="font-size:12px;color:var(--gold);letter-spacing:0.1em;text-decoration:none;text-transform:uppercase;font-weight:500;">Book Now — ₹7,999 →</a>
+  </div>
+</div>
+
+<!-- GUARANTEE -->
+<div class="guarantee">
+  <div class="guarantee-icon">✦</div>
+  <h3 class="guarantee-title">No-Questions Refund</h3>
+  <p class="guarantee-body">If you open the bundle and feel it isn't what we described, reply to your delivery message within 48 hours. We'll refund in full. No forms. No questions.</p>
+</div>
+
+<!-- PSPL AUTHORITY -->
+<div class="authority">
+  <div class="authority-inner">
+    <h2 class="auth-title">Built by the people who execute these weddings.</h2>
+    <p class="auth-body">FlashLux is a product of Pankhury Sharma Private Limited — a luxury wedding design and experience house built on 8+ years of hands-on execution, design intelligence, and on-ground hospitality experience. Every tool in the bundle exists because we needed it ourselves.</p>
+    <p class="auth-cred">Pankhury Sharma Private Limited · Incorporated December 2020 · CIN U93090UP2020PTC139611</p>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <p class="section-eyebrow" style="text-align:center">Questions</p>
+  <h2 class="section-title" style="margin-bottom:36px">FAQ</h2>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">What exactly do I receive after paying? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">You receive a Google Drive link via WhatsApp within 30 minutes of payment. The folder contains all 8 files — 6 PDFs and 2 Excel workbooks — ready to open on any device.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Do I need any special software? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The PDFs open on any phone or computer. The Excel files work on Microsoft Excel, Google Sheets, or Apple Numbers — whatever you already use.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Is this for Indian weddings specifically? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Yes. Every tool is built for Indian luxury weddings — ritual cheat sheets cover Hindu functions, vendor scripts reflect Indian wedding culture and negotiation norms, and all pricing references are in INR.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">What is the FlashLux Full OS on the waitlist? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The Full OS is the expanded version of FlashLux — 60+ tools covering guest management, bride and groom planners, the complete Hindu ritual library, AI prompt packs, Canva templates, and PSPL's private knowledge vault built from 8 years of real wedding execution. Waitlist members get early access and 30% off at launch.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Can I upgrade to the Clarity Session after buying the Starter? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Yes. After receiving your bundle, reply to your delivery message and mention you'd like the Clarity Session. We'll credit your ₹999 toward the ₹7,999 fee — so you pay only the difference.</div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Is there a refund policy? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Yes. If the bundle isn't what we described, reply to your delivery message within 48 hours for a full refund. No forms, no questions.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FlashLux</div>
+  <p style="font-size:10px;color:rgba(240,228,212,0.4);letter-spacing:0.1em;margin-top:4px;">by Pankhury Sharma Private Limited</p>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Privacy Policy</a>
+    <a href="#" class="footer-link">Refund Policy</a>
+    <a href="#" class="footer-link">Terms of Use</a>
+    <a href="https://wa.me/91XXXXXXXXXX" class="footer-link">WhatsApp Support</a>
+  </div>
+  <p class="footer-legal">
+    © 2026 Pankhury Sharma Private Limited · CIN U93090UP2020PTC139611<br>
+    Registered in Uttar Pradesh, India · pankhurysharma.com
+  </p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text">FlashLux <span class="sticky-bar-price">₹999</span></div>
+  <a class="sticky-bar-btn" href="#buy">Download Now</a>
+</div>
+
+<script>
+function toggleFaq(el) {
+  el.classList.toggle('open');
+}
+
+function joinWaitlist() {
+  const email = document.getElementById('waitlistEmail').value;
+  const msg = document.getElementById('waitlistMsg');
+  if (!email || !email.includes('@')) {
+    msg.textContent = 'Please enter a valid email address.';
+    msg.style.color = '#E8A84C';
+    return;
+  }
+  msg.textContent = '✦ You\'re on the list. We\'ll reach out before anyone else.';
+  msg.style.color = '#C9A84C';
+  document.getElementById('waitlistEmail').value = '';
+  // TODO: Connect to Tally / Mailchimp / Google Sheet webhook
+}
+
+// Show sticky bar after hero scroll
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('stickyBar');
+  if (window.scrollY > 400) {
+    bar.style.display = 'flex';
+  } else {
+    bar.style.display = 'none';
+  }
+});
+</script>
+
+</body>
+</html>

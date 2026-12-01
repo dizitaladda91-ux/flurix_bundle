@@ -1,0 +1,466 @@
+{
+  "hub": {
+    "errs": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "fails": [
+      "404 http://localhost:8765/design/.image-slots.state.json"
+    ],
+    "title": "",
+    "bodyTextLen": 1458
+  },
+  "hubLinks": [
+    {
+      "text": "MODULE 01 Luxury Vendor Script Kit The e",
+      "href": "FlashLux-01-Vendor-Script-Kit.dc.html"
+    },
+    {
+      "text": "MODULE 02 Wedding Planning Quickstart Gu",
+      "href": "FlashLux-02-Wedding-Planning-Guide.dc.html"
+    },
+    {
+      "text": "MODULE 03 Ritual Cheat Sheets What happe",
+      "href": "FlashLux-03-Ritual-Cheat-Sheets.dc.html"
+    },
+    {
+      "text": "MODULE 04 Invitation Wording Kit 12 comp",
+      "href": "FlashLux-04-Invitation-Wording-Kit.dc.html"
+    },
+    {
+      "text": "MODULE 05 AI Wedding Prompt Pack 50 test",
+      "href": "FlashLux-05-AI-Prompt-Pack.dc.html"
+    },
+    {
+      "text": "MODULE 06 Luxury Color Palettes Six sign",
+      "href": "FlashLux-06-Color-Palettes.dc.html"
+    },
+    {
+      "text": "MODULE 07 2-Day Destination Wedding Time",
+      "href": "FlashLux-07-Destination-Timeline.dc.html"
+    },
+    {
+      "text": "MODULE 08 Wedding Budget Calculator Live",
+      "href": "FlashLux-08-Budget-Calculator.dc.html"
+    }
+  ],
+  "hubNav": [
+    {
+      "t": "Moodboards",
+      "tag": "SPAN",
+      "cursor": "auto",
+      "inAnchor": false,
+      "onclick": false
+    },
+    {
+      "t": "Invitations",
+      "tag": "SPAN",
+      "cursor": "auto",
+      "inAnchor": false,
+      "onclick": false
+    },
+    {
+      "t": "Checklists",
+      "tag": "SPAN",
+      "cursor": "auto",
+      "inAnchor": false,
+      "onclick": false
+    },
+    {
+      "t": "Budget",
+      "tag": "SPAN",
+      "cursor": "auto",
+      "inAnchor": false,
+      "onclick": false
+    }
+  ],
+  "hubSlots": [
+    {
+      "id": "flx-photo-1",
+      "hasImg": true,
+      "ph": "florals photo"
+    },
+    {
+      "id": "flx-photo-2",
+      "hasImg": true,
+      "ph": "couple photo"
+    },
+    {
+      "id": "flx-photo-3",
+      "hasImg": true,
+      "ph": "mandap photo"
+    },
+    {
+      "id": "flx-photo-4",
+      "hasImg": true,
+      "ph": "couple photo"
+    }
+  ],
+  "moduleClicks": [
+    {
+      "href": "FlashLux-01-Vendor-Script-Kit.dc.html",
+      "status": 404
+    },
+    {
+      "href": "FlashLux-02-Wedding-Planning-Guide.dc.html",
+      "status": 404
+    },
+    {
+      "href": "FlashLux-03-Ritual-Cheat-Sheets.dc.html",
+      "status": 404
+    },
+    {
+      "href": "FlashLux-04-Invitation-Wording-Kit.dc.html",
+      "status": 404
+    },
+    {
+      "href": "FlashLux-05-AI-Prompt-Pack.dc.html",
+      "status": 404
+    },
+    {
+      "href": "FlashLux-06-Color-Palettes.dc.html",
+      "status": 404
+    },
+    {
+      "href": "FlashLux-07-Destination-Timeline.dc.html",
+      "status": 404
+    },
+    {
+      "href": "FlashLux-08-Budget-Calculator.dc.html",
+      "status": 404
+    }
+  ],
+  "modules": {
+    "FlashLuxe Bundle-print.dc.html": {
+      "d": {
+        "txt": 1254,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 1394,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 1254,
+        "sw": 864,
+        "cw": 390,
+        "h": 1394,
+        "errs": [],
+        "fails": []
+      }
+    },
+    "FlashLuxe Bundle.dc.html": {
+      "d": {
+        "txt": 1458,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 2080,
+        "errs": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "fails": [
+          "404 http://localhost:8765/design/.image-slots.state.json"
+        ]
+      },
+      "m": {
+        "txt": 1458,
+        "sw": 560,
+        "cw": 390,
+        "h": 3671,
+        "errs": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "fails": [
+          "404 http://localhost:8765/design/.image-slots.state.json"
+        ]
+      }
+    },
+    "FlashLuxe-01-Vendor-Script-Kit.dc.html": {
+      "d": {
+        "txt": 7786,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 5072,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 7786,
+        "sw": 864,
+        "cw": 390,
+        "h": 5072,
+        "errs": [],
+        "fails": []
+      }
+    },
+    "FlashLuxe-02-Wedding-Planning-Guide.dc.html": {
+      "d": {
+        "txt": 4518,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 3523,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 4518,
+        "sw": 864,
+        "cw": 390,
+        "h": 3523,
+        "errs": [],
+        "fails": []
+      }
+    },
+    "FlashLuxe-03-Ritual-Cheat-Sheets.dc.html": {
+      "d": {
+        "txt": 6513,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 3805,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 6513,
+        "sw": 864,
+        "cw": 390,
+        "h": 3805,
+        "errs": [],
+        "fails": []
+      }
+    },
+    "FlashLuxe-04-Invitation-Wording-Kit.dc.html": {
+      "d": {
+        "txt": 4862,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 3652,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 4862,
+        "sw": 864,
+        "cw": 390,
+        "h": 3652,
+        "errs": [],
+        "fails": []
+      }
+    },
+    "FlashLuxe-05-AI-Prompt-Pack.dc.html": {
+      "d": {
+        "txt": 8103,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 4170,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 8103,
+        "sw": 864,
+        "cw": 390,
+        "h": 4170,
+        "errs": [],
+        "fails": []
+      }
+    },
+    "FlashLuxe-06-Color-Palettes.dc.html": {
+      "d": {
+        "txt": 2631,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 2229,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 2631,
+        "sw": 864,
+        "cw": 390,
+        "h": 2229,
+        "errs": [],
+        "fails": []
+      }
+    },
+    "FlashLuxe-07-Destination-Timeline.dc.html": {
+      "d": {
+        "txt": 5504,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 2185,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 5504,
+        "sw": 1104,
+        "cw": 390,
+        "h": 2185,
+        "errs": [],
+        "fails": []
+      }
+    },
+    "FlashLuxe-08-Budget-Calculator.dc.html": {
+      "d": {
+        "txt": 1876,
+        "sw": 1440,
+        "cw": 1440,
+        "h": 2213,
+        "errs": [],
+        "fails": []
+      },
+      "m": {
+        "txt": 1876,
+        "sw": 864,
+        "cw": 390,
+        "h": 2217,
+        "errs": [],
+        "fails": []
+      }
+    }
+  },
+  "budget": {
+    "inputs": 13,
+    "buttons": 0,
+    "selects": 0,
+    "text": "FLASHLUXE\nWEDDING BUDGET CALCULATOR\nPankhury Sharma Private Limited · psplweddings.com · @psplweddings\nPSPL WEDDING\nPSPL FLASHLUX BUNDLE · MODULE 08\nWedding Budget Calculator\n\nEnter your total budget and guest count — allocations update instantly, based on PSPL's real allocation model.\n\nTOTAL WEDDING BUDGET (₹)\nGUEST COUNT\nPER-HEAD COST\n₹25,000\nCATEGORY\tALLOCATED %\tALLOCATED (₹)\tACTUAL SPEND (₹)\tVARIANCE (₹)\nVenue (rental + minimum spends)\t28%\t₹14,00,000\t\t₹14,00,000\nCatering (per head × guest count)\t25%\t₹12,50,000\t\t₹12,50,000\nDécor (mandap, stage, florals, lighting)\t18%\t₹9,00,000\t\t₹9,00,000\nPhotography & Videography\t8%\t₹4,00,000\t\t₹4,00,000\nEntertainment (band, DJ, performers)\t6%\t₹3,00,000\t\t₹3,00,000\nInvitations & Stationery\t2%\t₹1,00,000\t\t₹1,00,000\nBride's Trousseau & Grooming\t4%\t₹2,00,000\t\t₹2,00,000\nTransportation & Guest Logistics\t3%\t₹1,50,000\t\t₹1,50,000\nAccommodation (hosted nights)\t0%"
+  },
+  "landing": {
+    "flashlux_landing_page_original.html": {
+      "d": {
+        "sw": 1440,
+        "cw": 1440,
+        "h": 6967,
+        "imgs": 0,
+        "brokenImgs": 0,
+        "fonts": [
+          "Jost",
+          "\"Cormorant Garamond\""
+        ]
+      },
+      "errs": [],
+      "fails": [],
+      "anchors": [
+        "#buy",
+        "#buy",
+        "#coming-soon",
+        "RAZORPAY_LINK_HERE",
+        "CLARITY_RAZORPAY_LINK",
+        "#",
+        "#",
+        "#",
+        "https://wa.me/91XXXXXXXXXX",
+        "#buy"
+      ],
+      "deadAnchors": [],
+      "buyClick": {
+        "href": "RAZORPAY_LINK_HERE",
+        "urlAfter": "http://localhost:8765/landing/flashlux_landing_page_original.html"
+      },
+      "faqOpened": true,
+      "waitlistMsg": "✦ You're on the list. We'll reach out before anyone else.",
+      "waitlistNetworkCalls": 0,
+      "m": {
+        "sw": 390,
+        "cw": 390,
+        "h": 8534,
+        "imgs": 0,
+        "brokenImgs": 0,
+        "fonts": [
+          "Jost",
+          "\"Cormorant Garamond\""
+        ]
+      }
+    },
+    "flashlux_landing_page_v2.html": {
+      "d": {
+        "sw": 1440,
+        "cw": 1440,
+        "h": 6338,
+        "imgs": 0,
+        "brokenImgs": 0,
+        "fonts": [
+          "Inter",
+          "\"Cormorant Garamond\""
+        ]
+      },
+      "errs": [],
+      "fails": [],
+      "anchors": [
+        "#buy",
+        "#buy",
+        "#inside",
+        "#configure-payment",
+        "/privacy",
+        "/refund",
+        "/terms",
+        "#support",
+        "#buy"
+      ],
+      "deadAnchors": [
+        "#configure-payment",
+        "#support"
+      ],
+      "buyClick": {
+        "href": "#buy",
+        "urlAfter": "http://localhost:8765/landing/flashlux_landing_page_v2.html#buy"
+      },
+      "m": {
+        "sw": 390,
+        "cw": 390,
+        "h": 10471,
+        "imgs": 0,
+        "brokenImgs": 0,
+        "fonts": [
+          "Inter",
+          "\"Cormorant Garamond\""
+        ]
+      }
+    },
+    "flashluxe_landing_page.html": {
+      "d": {
+        "sw": 1440,
+        "cw": 1440,
+        "h": 6295,
+        "imgs": 0,
+        "brokenImgs": 0,
+        "fonts": [
+          "Inter",
+          "\"Cormorant Garamond\""
+        ]
+      },
+      "errs": [],
+      "fails": [],
+      "anchors": [
+        "#buy",
+        "#buy",
+        "#inside",
+        "#configure-payment",
+        "/privacy",
+        "/refund",
+        "/terms",
+        "#support",
+        "#buy"
+      ],
+      "deadAnchors": [
+        "#configure-payment",
+        "#support"
+      ],
+      "buyClick": {
+        "href": "#buy",
+        "urlAfter": "http://localhost:8765/landing/flashluxe_landing_page.html#buy"
+      },
+      "m": {
+        "sw": 390,
+        "cw": 390,
+        "h": 10428,
+        "imgs": 0,
+        "brokenImgs": 0,
+        "fonts": [
+          "Inter",
+          "\"Cormorant Garamond\""
+        ]
+      }
+    }
+  }
+}
