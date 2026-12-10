@@ -19,11 +19,13 @@
   .flx-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:16px 32px; padding:12px 20px 20px; border-bottom:1px solid rgba(192,138,92,0.3); }
   .flx-nav a { font-size:13px; letter-spacing:1px; color:#5B4C3E; text-decoration:none; font-weight:500; }
   .flx-nav a:hover { color:#85591F; text-decoration:underline; }
-  .flx-preview-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:26px; }
+  .flx-hero-wrap { max-width:1280px !important; padding:56px 16px 32px !important; }
+  .flx-section-wrap { max-width:1280px !important; padding:0 16px 48px !important; }
+  .flx-preview-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:18px; }
   @media (max-width:720px) {
-    .flx-hero-wrap { padding:56px 20px 36px !important; }
-    .flx-section-wrap { padding:0 20px 56px !important; }
-    .flx-preview-grid { grid-template-columns:repeat(2,1fr); padding:18px; }
+    .flx-hero-wrap { padding:40px 12px 24px !important; }
+    .flx-section-wrap { padding:0 10px 40px !important; }
+    .flx-preview-grid { grid-template-columns:repeat(2,1fr); padding:12px; gap:8px; }
   }
 </style>
 </helmet>
@@ -31,14 +33,14 @@
 <div style="min-height:100vh;background:#F3E4D7;font-family:'Cormorant Garamond',serif;color:#2B2118;">
 
   <!-- HERO -->
-  <div class="flx-hero-wrap" style="max-width:920px;margin:0 auto;padding:90px 40px 50px;text-align:center;">
+  <div class="flx-hero-wrap" style="max-width:1280px;margin:0 auto;padding:56px 16px 32px;text-align:center;">
     <div class="flx-hero-title">FLASH LUXE</div>
     <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(0.95rem,2.5vw,1.3rem);letter-spacing:4px;text-transform:uppercase;color:#85591F;margin-top:18px;">Luxury Wedding Toolkit</div>
   </div>
 
   <!-- TOOLKIT PREVIEW -->
-  <div class="flx-section-wrap" style="max-width:1040px;margin:0 auto;padding:0 40px 60px;">
-    <div style="background:#F8F0E4;border-radius:6px;box-shadow:0 30px 60px -30px rgba(43,33,24,0.35);overflow:hidden;">
+  <div class="flx-section-wrap" style="max-width:1280px;margin:0 auto;padding:0 16px 48px;">
+    <div style="background:#F8F0E4;border-radius:0;border:1px solid rgba(192,138,92,0.35);box-shadow:0 20px 44px -24px rgba(43,33,24,0.3);overflow:hidden;">
 
       <div style="text-align:center;padding:30px 20px 16px;">
         <div style="font-family:'Playfair Display',serif;font-size:28px;letter-spacing:4px;color:#85591F;">FLASH LUXE</div>
