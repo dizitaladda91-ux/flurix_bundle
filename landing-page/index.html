@@ -16,16 +16,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <style>
     :root{
       --ink:#1c1917; --muted:#665e54; --paper:#ffffff; --paper2:#faf7f0;
       --card:#ffffff; --line:#e4d3ad; --accent:#9a6e13; --accent2:#d4af37;
       --dark:#1c1917; --white:#fff; --radius:0px; --shadow:0 16px 40px rgba(154,110,19,.08);
     }
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
-    a{color:inherit}.wrap{width:min(1280px,calc(100% - 24px));margin:auto}.serif{font-family:"Cormorant Garamond",serif}.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
-    nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-    .navin{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-family:"Cormorant Garamond",serif;font-size:1.45rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.brand small{display:block;font-family:Inter,sans-serif;font-size:.52rem;letter-spacing:.12em;color:var(--muted);margin-top:-4px}
+    *{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+    a{color:inherit}.wrap{width:min(1280px,calc(100% - 28px));margin:auto}.serif{font-family:"Cormorant Garamond",serif}.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+    nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .navin{height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-family:"Cormorant Garamond",serif;font-size:1.45rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.brand small{display:block;font-family:Inter,sans-serif;font-size:.52rem;letter-spacing:.12em;color:var(--muted);margin-top:-4px}
+    .nav-right{display:flex;align-items:center;gap:14px}.scene-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:0;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.04em;transition:.2s ease;cursor:pointer}.btn-primary{background:linear-gradient(135deg,#9a6e13,#c59b27);color:var(--white);border-color:#9a6e13}.btn-primary:hover{transform:translateY(-1px);background:linear-gradient(135deg,#825b0e,#b0881e)}.btn-ghost{border-color:var(--accent2);background:var(--white);color:var(--accent)}.btn-ghost:hover{background:var(--paper2)}
     .hero{padding:52px 0 48px;background:var(--paper)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}.hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(3.1rem,6.5vw,5.8rem);line-height:.94;font-weight:500;margin:12px 0 18px;letter-spacing:-.035em}.hero h1 span{color:var(--accent)}.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:#4f4840;max-width:650px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 16px}.micro{font-size:.78rem;color:var(--muted)}
     .product{background:linear-gradient(145deg,#fffdf8,#f7ecd5);min-height:440px;border:1px solid var(--accent2);border-radius:0;padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:flex-end}.product:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.9),transparent 40%)}.screen{position:relative;background:#ffffff;border:1px solid var(--accent2);border-radius:0;padding:22px;box-shadow:0 20px 44px rgba(154,110,19,.1);margin-top:44px;transform:none}.screen-head{font-family:"Cormorant Garamond",serif;font-size:1.55rem;color:var(--accent);margin-bottom:14px}.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mini{border:1px solid var(--line);background:#fffdf9;padding:14px;border-radius:0;font-size:.78rem;color:var(--ink)}.seal{position:absolute;top:20px;right:20px;width:88px;height:88px;border:1px solid var(--accent2);border-radius:0;display:grid;place-items:center;text-align:center;color:var(--accent);font-family:"Cormorant Garamond",serif;font-size:.86rem;line-height:1.1;transform:none;background:#ffffff}
@@ -41,20 +43,74 @@
     footer{background:var(--paper2);color:var(--muted);border-top:1px solid var(--accent2);padding:34px 0;font-size:.75rem}.foot{display:flex;justify-content:space-between;gap:20px;align-items:flex-end}.foot a{margin-left:16px;color:var(--accent);text-decoration:none}
     .sticky{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:rgba(255,255,255,.97);border:1px solid var(--accent2);backdrop-filter:blur(10px);border-radius:0;padding:10px 12px;align-items:center;justify-content:space-between;color:var(--ink);box-shadow:0 14px 40px rgba(154,110,19,.16)}.sticky .btn{min-height:42px;background:linear-gradient(135deg,#9a6e13,#c59b27);color:var(--white);padding:0 16px}
     .notice{font-size:.75rem;color:var(--muted);margin-top:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* 3D Single-Screen Stage & Camera Transitions */
+    #bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    #stage3d{position:fixed;top:64px;left:0;right:0;bottom:0;z-index:2;perspective:1400px;transform-style:preserve-3d;overflow:hidden}
+    .scene{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:24px 0 64px;display:flex;flex-direction:column;justify-content:safe center;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s ease,filter .6s ease;will-change:transform,opacity}
+    .scene[data-state="active"]{opacity:1;transform:translate3d(0,0,0) rotateX(0deg) scale(1);pointer-events:auto;filter:none;z-index:3}
+    .scene[data-state="prev"]{opacity:0;transform:translate3d(0,-30px,420px) rotateX(6deg) scale(1.16);pointer-events:none;filter:blur(3px);z-index:4}
+    .scene[data-state="next"]{opacity:0;transform:translate3d(0,45px,-680px) rotateX(-8deg) scale(0.8);pointer-events:none;filter:blur(3px);z-index:1}
+    .scene .wrap{width:min(1260px,calc(100% - 64px));margin:0 auto}
+    .scene::-webkit-scrollbar{width:4px}.scene::-webkit-scrollbar-thumb{background:var(--accent2)}
+    .hero{padding:12px 0 0;background:transparent}.trust{margin-top:24px}
+    .problem,.ai,.path{background:rgba(250,247,240,.72);backdrop-filter:blur(8px)}
+    .rail3d{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+    .rail-dot{width:10px;height:10px;border:1px solid var(--accent2);background:rgba(255,255,255,.85);cursor:pointer;padding:0;transition:transform .25s ease,background .25s ease,width .25s ease}
+    .rail-dot.active{background:var(--accent);border-color:var(--accent);width:22px;transform:translateX(-2px)}
+    .hud3d{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);border:1px solid var(--accent2);padding:6px 12px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(154,110,19,.12)}
+    .hud-btn{background:transparent;border:1px solid var(--line);color:var(--accent);width:26px;height:26px;cursor:pointer;font-size:.8rem;display:grid;place-items:center}
+    .hud-btn:hover{background:var(--paper2)}
+    .hero-grid,.problem-grid,.grid8,.boundary,.ai-grid,.price-layout,.path-grid,.trust-grid{transform-style:preserve-3d}
+    .product{transform-style:preserve-3d;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;will-change:transform}
+    .product.idle3d{animation:float3d 7s ease-in-out infinite}
+    .screen{transform:translateZ(26px);transform-style:preserve-3d;transition:transform .3s ease}
+    .mini{transform:translateZ(14px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .mini:hover{transform:translateZ(28px);border-color:var(--accent2);box-shadow:0 10px 22px rgba(154,110,19,.12)}
+    .seal{transform:translateZ(46px);box-shadow:0 12px 26px rgba(154,110,19,.16);animation:seal3d 6s ease-in-out infinite}
+    .card3d{position:relative;transform-style:preserve-3d;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,border-color .25s ease;will-change:transform}
+    .card3d::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.16),transparent 65%)}
+    .card3d:hover{border-color:var(--accent2);box-shadow:0 22px 44px rgba(154,110,19,.14)}
+    .card3d:hover::after{opacity:1}
+    .btn{transform-style:preserve-3d;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+    .btn-primary:hover{transform:translateY(-2px) translateZ(10px);box-shadow:0 12px 26px rgba(154,110,19,.28)}
+    .btn-ghost:hover{transform:translateY(-2px) translateZ(8px);box-shadow:0 10px 22px rgba(154,110,19,.12)}
+    @keyframes float3d{0%,100%{transform:rotateX(1.5deg) rotateY(-2.5deg) translateY(0)}50%{transform:rotateX(-1.5deg) rotateY(2.5deg) translateY(-8px)}}
+    @keyframes seal3d{0%,100%{transform:translateZ(46px) rotateY(0deg)}50%{transform:translateZ(56px) rotateY(10deg)}}
+    /* Razorpay Checkout & Download Modal */
+    .modal-bg{display:none;position:fixed;inset:0;z-index:100;background:rgba(28,25,23,.65);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px}
+    .modal-bg.open{display:flex}
+    .modal-box{width:min(520px,100%);max-height:90vh;overflow-y:auto;background:var(--white);border:1px solid var(--accent2);padding:28px;box-shadow:0 28px 70px rgba(28,25,23,.3);position:relative}
+    .modal-close{position:absolute;top:14px;right:14px;background:transparent;border:1px solid var(--line);width:34px;height:34px;cursor:pointer;font-size:1.1rem;color:var(--ink)}
+    .modal-box h3{font-family:"Cormorant Garamond",serif;font-size:1.85rem;margin:6px 0 8px;font-weight:500}
+    .field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .field input{width:100%;padding:12px;border:1px solid var(--line);font:inherit;font-size:.92rem;background:#fffdf9;color:var(--ink)}
+    .field input:focus{outline:none;border-color:var(--accent)}
+    .modal-err{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;font-size:.82rem;margin-bottom:12px;display:none}
+    .dl-list{display:grid;gap:8px;margin:16px 0}
+    .dl-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);background:var(--paper2);text-decoration:none;font-size:.84rem;color:var(--ink)}
+    .dl-item:hover{border-color:var(--accent);background:#fffdf8}
+    .dl-item span{color:var(--accent);font-weight:600;font-size:.74rem;letter-spacing:.08em}
+    @media(prefers-reduced-motion:reduce){#bg3d{display:none}.product.idle3d,.seal{animation:none}.reveal3d{opacity:1;transform:none;transition:none}.card3d,.product{transition:none}}
     @media(max-width:900px){.hero-grid,.price-layout,.problem-grid{grid-template-columns:1fr}.grid8{grid-template-columns:repeat(2,1fr)}.ai-grid,.path-grid{grid-template-columns:repeat(2,1fr)}.trust-grid{grid-template-columns:repeat(2,1fr)}.product{min-height:380px}.hero{padding-top:36px}.nav-cta{display:none}}
-    @media(max-width:560px){.wrap{width:min(100% - 16px,1280px)}.hero h1{font-size:3.2rem}.grid8,.ai-grid,.path-grid,.boundary{grid-template-columns:1fr}.hero-actions .btn{width:100%}.product{min-height:320px;padding:16px}.screen{margin-top:36px;padding:16px}.seal{width:72px;height:72px;font-size:.72rem}.trust-grid{gap:10px}.sticky.show{display:flex}.foot{display:block}.foot div:last-child{margin-top:12px}.foot a{margin:0 14px 0 0}}
+    @media(max-width:560px){.scene .wrap{width:min(100% - 20px,1260px)}.rail3d{display:none}.hud3d{bottom:10px;padding:5px 10px;font-size:.66rem}.hero h1{font-size:2.9rem}.grid8,.ai-grid,.path-grid,.boundary{grid-template-columns:1fr}.hero-actions .btn{width:100%}.product{min-height:300px;padding:16px}.screen{margin-top:30px;padding:16px}.seal{width:70px;height:70px;font-size:.7rem}.trust-grid{gap:10px}.foot{display:block}.foot div:last-child{margin-top:12px}.foot a{margin:0 14px 0 0}}
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Product","name":"Flash Luxe Starter","brand":{"@type":"Brand","name":"Pankhury Sharma Private Limited"},"description":"Luxury Indian wedding planning toolkit with 8 practical planning resources.","offers":{"@type":"Offer","priceCurrency":"INR","price":"999","availability":"https://schema.org/InStock","url":"https://pankhurysharma.com/flash-luxe"}}
   </script>
 </head>
 <body>
-<nav><div class="wrap navin"><div class="brand">Flash Luxe<small>by Pankhury Sharma Private Limited</small></div><a class="btn btn-primary nav-cta buy-link" href="#buy">Get Flash Luxe — ₹999</a></div></nav>
-<main>
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Professional wedding planning, productised</div><h1>Plan with <span>clarity.</span><br>Celebrate with ease.</h1><p class="lead">Flash Luxe turns the systems PSPL uses to think through luxury Indian weddings into 8 practical tools you can use from day one—budgets, timelines, rituals, vendor conversations, invitations and AI prompts.</p><div class="hero-actions"><a class="btn btn-primary buy-link" href="#buy">Get Flash Luxe — ₹999</a><a class="btn btn-ghost" href="#inside">See what’s inside</a></div><p class="micro">One-time purchase · 6 PDFs + 2 Excel workbooks · Built for Indian weddings</p></div><div class="product" aria-label="Flash Luxe product preview"><div class="seal">PSPL<br>Planning<br>System</div><div class="screen"><div class="screen-head">Flash Luxe — Luxury Wedding Toolkit</div><div class="mini-grid"><div class="mini">Budget Calculator</div><div class="mini">2-Day Timeline</div><div class="mini">Vendor Scripts</div><div class="mini">Ritual Sheets</div><div class="mini">AI Prompt Pack</div><div class="mini">Colour Palettes</div></div></div></div></div></section>
-<div class="trust"><div class="wrap trust-grid"><div><b>8+ years</b><span>hands-on wedding execution</span></div><div><b>8 tools</b><span>designed to be used, not admired</span></div><div><b>Indian-first</b><span>rituals, vendors and INR planning</span></div><div><b>₹999</b><span>one-time launch price</span></div></div></div>
-<section class="problem"><div class="wrap"><div class="section-head"><div class="eyebrow">Why it exists</div><h2>A beautiful wedding still needs a serious operating system.</h2><p>Most planning stress comes from unclear decisions, fragmented information and conversations that happen too late. Flash Luxe gives you a professional starting structure before the chaos compounds.</p></div><div class="problem-grid"><div class="panel"><h3>Without a system</h3><div class="checks"><div class="check">Budgets move without a live view of the whole wedding.</div><div class="check">Vendor conversations begin before the right questions are clear.</div><div class="check">Rituals, guest movement and hospitality get treated as separate problems.</div><div class="check">Critical decisions stay in WhatsApp threads and memory.</div></div></div><div class="panel"><h3>With Flash Luxe</h3><div class="checks"><div class="check">You know what to decide first and what can wait.</div><div class="check">You enter vendor conversations with structure and language.</div><div class="check">You can see budget, timeline and ritual needs together.</div><div class="check">You have reusable tools instead of starting from zero each time.</div></div></div></div></div></section>
-<section id="inside"><div class="wrap"><div class="section-head"><div class="eyebrow">Inside Flash Luxe</div><h2>Eight tools. One calmer starting point.</h2><p>Built from the same categories PSPL needs to manage in real wedding execution.</p></div><div class="grid8">
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<nav><div class="wrap navin"><div class="brand">Flash Luxe<small>by Pankhury Sharma Private Limited</small></div><div class="nav-right"><span class="scene-tag" id="scene-tag">01 / 08 · Overview</span><a class="btn btn-primary nav-cta buy-link" href="#buy">Get Flash Luxe — ₹999</a></div></div></nav>
+<div class="rail3d" id="rail3d" aria-label="3D Scene Navigation"></div>
+<div class="hud3d" id="hud3d">
+  <button class="hud-btn" id="prev-scene" type="button" aria-label="Previous scene">↑</button>
+  <span id="hud-label">Scroll to fly · 01 / 08</span>
+  <button class="hud-btn" id="next-scene" type="button" aria-label="Next scene">↓</button>
+</div>
+<main id="stage3d">
+<section class="scene hero" data-state="active" data-title="Overview"><div class="wrap"><div class="hero-grid"><div><div class="eyebrow">Professional wedding planning, productised</div><h1>Plan with <span>clarity.</span><br>Celebrate with ease.</h1><p class="lead">Flash Luxe turns the systems PSPL uses to think through luxury Indian weddings into 8 practical tools you can use from day one—budgets, timelines, rituals, vendor conversations, invitations and AI prompts.</p><div class="hero-actions"><a class="btn btn-primary buy-link" href="#buy">Get Flash Luxe — ₹999</a><a class="btn btn-ghost jump-scene" data-scene="2" href="#inside">See what’s inside</a></div><p class="micro">One-time purchase · 6 PDFs + 2 Excel workbooks · Built for Indian weddings</p></div><div class="product" aria-label="Flash Luxe product preview"><div class="seal">PSPL<br>Planning<br>System</div><div class="screen"><div class="screen-head">Flash Luxe — Luxury Wedding Toolkit</div><div class="mini-grid"><div class="mini">Budget Calculator</div><div class="mini">2-Day Timeline</div><div class="mini">Vendor Scripts</div><div class="mini">Ritual Sheets</div><div class="mini">AI Prompt Pack</div><div class="mini">Colour Palettes</div></div></div></div></div><div class="trust"><div class="trust-grid"><div><b>8+ years</b><span>hands-on wedding execution</span></div><div><b>8 tools</b><span>designed to be used, not admired</span></div><div><b>Indian-first</b><span>rituals, vendors and INR planning</span></div><div><b>₹999</b><span>one-time launch price</span></div></div></div></div></section>
+<section class="scene problem" data-state="next" data-title="Why It Exists"><div class="wrap"><div class="section-head"><div class="eyebrow">Why it exists</div><h2>A beautiful wedding still needs a serious operating system.</h2><p>Most planning stress comes from unclear decisions, fragmented information and conversations that happen too late. Flash Luxe gives you a professional starting structure before the chaos compounds.</p></div><div class="problem-grid"><div class="panel"><h3>Without a system</h3><div class="checks"><div class="check">Budgets move without a live view of the whole wedding.</div><div class="check">Vendor conversations begin before the right questions are clear.</div><div class="check">Rituals, guest movement and hospitality get treated as separate problems.</div><div class="check">Critical decisions stay in WhatsApp threads and memory.</div></div></div><div class="panel"><h3>With Flash Luxe</h3><div class="checks"><div class="check">You know what to decide first and what can wait.</div><div class="check">You enter vendor conversations with structure and language.</div><div class="check">You can see budget, timeline and ritual needs together.</div><div class="check">You have reusable tools instead of starting from zero each time.</div></div></div></div></div></section>
+<section class="scene" id="inside" data-state="next" data-title="8 Tools"><div class="wrap"><div class="section-head"><div class="eyebrow">Inside Flash Luxe</div><h2>Eight tools. One calmer starting point.</h2><p>Built from the same categories PSPL needs to manage in real wedding execution.</p></div><div class="grid8">
 <div class="tool"><div class="tag">PDF</div><div class="num">01</div><h3>Luxury Vendor Script Kit</h3><p>Seven vendor-conversation scripts plus a red-flag checklist.</p></div>
 <div class="tool"><div class="tag">PDF</div><div class="num">02</div><h3>Planning Quickstart Guide</h3><p>A four-phase framework, first decisions and responsibility map.</p></div>
 <div class="tool"><div class="tag">PDF</div><div class="num">03</div><h3>Ritual Cheat Sheets</h3><p>Mehendi, Haldi, Sangeet, Baraat, Phere, Reception and Vidai.</p></div>
@@ -64,14 +120,37 @@
 <div class="tool"><div class="tag">XLSX</div><div class="num">07</div><h3>2-Day Destination Timeline</h3><p>Day 1, Day 2, Vendor Run Sheet and a customisation tab.</p></div>
 <div class="tool"><div class="tag">XLSX</div><div class="num">08</div><h3>Budget Calculator</h3><p>Formula-linked category planning and vendor payment milestones.</p></div>
 </div></div></section>
-<section><div class="wrap"><div class="section-head"><div class="eyebrow">Set the expectation</div><h2>Flash Luxe is a toolkit—not a substitute for execution.</h2><p>Know what you can own yourself and where full-service planning makes the difference.</p></div><div class="boundary"><div class="panel"><h3>Flash Luxe is for you if…</h3><ul><li>You are planning your own Indian wedding and need structure.</li><li>You want to understand the planning process before hiring vendors.</li><li>You want ready-to-use tools rather than generic inspiration.</li></ul></div><div class="panel"><h3>PSPL is for you if…</h3><ul><li>You want a team to own planning, design, hospitality and execution.</li><li>You have multiple events, destinations, vendors or complex family logistics.</li><li>You want professional judgment on the ground, not only templates.</li></ul></div></div></div></section>
-<section class="ai"><div class="wrap"><div class="section-head"><div class="eyebrow">The AI layer</div><h2>AI should reduce decisions—not become another thing to manage.</h2><p>The Starter edition includes 29 tested AI prompts built around real Indian wedding planning. Guided interactive tools are on the way—designed to support your planning without pretending a chatbot replaces a planner.</p></div><div class="ai-grid"><div class="ai-card"><div class="status">Coming later</div><h3>Wedding Brief Builder</h3><p>A 3-minute guided intake that converts guest count, city, budget and priorities into a clean planning brief.</p></div><div class="ai-card"><div class="status">Coming later</div><h3>Vendor Question Generator</h3><p>Creates category-specific questions from the couple’s event format before they meet a venue or vendor.</p></div><div class="ai-card"><div class="status">Coming later</div><h3>Flash Luxe Copilot</h3><p>A grounded assistant that answers only from PSPL-approved wedding knowledge, user inputs and their own plan.</p></div></div></div></section>
-<section id="buy"><div class="wrap price-layout"><div class="price-copy"><div class="eyebrow">Starter edition</div><h2>Get the planning system before you need the rescue plan.</h2><p>Use Flash Luxe to create your first structured version of the wedding—then decide what you can own yourself and where professional help is worth paying for.</p><p class="notice">Digital toolkit. Please review the <a href="/refund">refund</a> and <a href="/terms">terms</a> pages before purchase.</p></div><div class="price-card"><div class="eyebrow">Launch price</div><div class="price">₹999</div><div class="value">One-time purchase · instant download</div><div class="included"><div>Luxury Vendor Script Kit (7 scripts + checklist)</div><div>Wedding Planning Quickstart Guide</div><div>7 Ritual Cheat Sheets</div><div>Invitation Wording Kit (6 templates + RSVP)</div><div>29 AI Wedding Prompts</div><div>6 Luxury Colour Palettes</div><div>2-Day Destination Wedding Timeline</div><div>Wedding Budget Calculator</div></div><a class="btn btn-primary buy-link" style="width:100%" href="#configure-payment">Get instant access — ₹999</a></div></div></section>
-<section class="path"><div class="wrap"><div class="section-head"><div class="eyebrow">The PSPL path</div><h2>DIY when it makes sense. Escalate when complexity demands it.</h2></div><div class="path-grid"><div class="path-card active"><div class="tag">01</div><h3>Flash Luxe Starter</h3><strong>₹999</strong><p>Structure the wedding yourself.</p></div><div class="path-card"><div class="tag">02</div><h3>Wedding Clarity Session</h3><strong>₹7,999</strong><p>Personalised budget map, vendor review and 30-minute call.</p></div><div class="path-card"><div class="tag">03</div><h3>Private Consultation</h3><strong>₹25K–₹50K</strong><p>Deep strategy for vision, budget and vendor direction.</p></div><div class="path-card"><div class="tag">04</div><h3>Full PSPL Planning</h3><strong>By proposal</strong><p>End-to-end planning, design and execution.</p></div></div></div></section>
-<section><div class="wrap faq"><div class="section-head"><div class="eyebrow">Questions</div><h2>FAQ</h2></div><details><summary>What do I receive?</summary><p>Six PDFs and two Excel workbooks: vendor scripts, quickstart guide, ritual sheets, invitation wording, 29 AI prompts, colour palettes, a destination-wedding timeline and a budget calculator.</p></details><details><summary>How do I receive the files?</summary><p>Immediately after completing payment, you are redirected to the download page and receive an email with instant access to all 6 PDFs and 2 Excel workbooks.</p></details><details><summary>Is this specifically for Indian weddings?</summary><p>Yes. The current toolkit is built around Indian wedding planning, with Hindu ritual sheets, INR-based planning and Indian vendor context.</p></details><details><summary>Do I need special software?</summary><p>The PDFs work on standard devices. The workbooks can be opened in Excel and can also be imported into common spreadsheet apps; always verify formulas after conversion.</p></details><details><summary>Does Flash Luxe replace a wedding planner?</summary><p>No. Flash Luxe gives you planning structure and reusable tools. It does not replace professional on-ground judgment, negotiations, design development, hospitality management or execution.</p></details><details><summary>Can I move into a PSPL service later?</summary><p>Yes. Flash Luxe is designed as the first layer of the PSPL path, followed by personalised guidance, consultation and full-service planning where appropriate.</p></details></div></section>
+<section class="scene" data-state="next" data-title="Expectations"><div class="wrap"><div class="section-head"><div class="eyebrow">Set the expectation</div><h2>Flash Luxe is a toolkit—not a substitute for execution.</h2><p>Know what you can own yourself and where full-service planning makes the difference.</p></div><div class="boundary"><div class="panel"><h3>Flash Luxe is for you if…</h3><ul><li>You are planning your own Indian wedding and need structure.</li><li>You want to understand the planning process before hiring vendors.</li><li>You want ready-to-use tools rather than generic inspiration.</li></ul></div><div class="panel"><h3>PSPL is for you if…</h3><ul><li>You want a team to own planning, design, hospitality and execution.</li><li>You have multiple events, destinations, vendors or complex family logistics.</li><li>You want professional judgment on the ground, not only templates.</li></ul></div></div></div></section>
+<section class="scene ai" data-state="next" data-title="AI Layer"><div class="wrap"><div class="section-head"><div class="eyebrow">The AI layer</div><h2>AI should reduce decisions—not become another thing to manage.</h2><p>The Starter edition includes 29 tested AI prompts built around real Indian wedding planning. Guided interactive tools are on the way—designed to support your planning without pretending a chatbot replaces a planner.</p></div><div class="ai-grid"><div class="ai-card"><div class="status">Coming later</div><h3>Wedding Brief Builder</h3><p>A 3-minute guided intake that converts guest count, city, budget and priorities into a clean planning brief.</p></div><div class="ai-card"><div class="status">Coming later</div><h3>Vendor Question Generator</h3><p>Creates category-specific questions from the couple’s event format before they meet a venue or vendor.</p></div><div class="ai-card"><div class="status">Coming later</div><h3>Flash Luxe Copilot</h3><p>A grounded assistant that answers only from PSPL-approved wedding knowledge, user inputs and their own plan.</p></div></div></div></section>
+<section class="scene" id="buy" data-state="next" data-title="Starter ₹999"><div class="wrap price-layout"><div class="price-copy"><div class="eyebrow">Starter edition</div><h2>Get the planning system before you need the rescue plan.</h2><p>Use Flash Luxe to create your first structured version of the wedding—then decide what you can own yourself and where professional help is worth paying for.</p><p class="notice">Digital toolkit. Please review the <a href="/refund">refund</a> and <a href="/terms">terms</a> pages before purchase.</p></div><div class="price-card"><div class="eyebrow">Launch price</div><div class="price">₹999</div><div class="value">One-time purchase · instant download</div><div class="included"><div>Luxury Vendor Script Kit (7 scripts + checklist)</div><div>Wedding Planning Quickstart Guide</div><div>7 Ritual Cheat Sheets</div><div>Invitation Wording Kit (6 templates + RSVP)</div><div>29 AI Wedding Prompts</div><div>6 Luxury Colour Palettes</div><div>2-Day Destination Wedding Timeline</div><div>Wedding Budget Calculator</div></div><a class="btn btn-primary buy-link" style="width:100%" href="#configure-payment">Get instant access — ₹999</a></div></div></section>
+<section class="scene path" data-state="next" data-title="PSPL Path"><div class="wrap"><div class="section-head"><div class="eyebrow">The PSPL path</div><h2>DIY when it makes sense. Escalate when complexity demands it.</h2></div><div class="path-grid"><div class="path-card active"><div class="tag">01</div><h3>Flash Luxe Starter</h3><strong>₹999</strong><p>Structure the wedding yourself.</p></div><div class="path-card"><div class="tag">02</div><h3>Wedding Clarity Session</h3><strong>₹7,999</strong><p>Personalised budget map, vendor review and 30-minute call.</p></div><div class="path-card"><div class="tag">03</div><h3>Private Consultation</h3><strong>₹25K–₹50K</strong><p>Deep strategy for vision, budget and vendor direction.</p></div><div class="path-card"><div class="tag">04</div><h3>Full PSPL Planning</h3><strong>By proposal</strong><p>End-to-end planning, design and execution.</p></div></div></div></section>
+<section class="scene" data-state="next" data-title="FAQ & Support"><div class="wrap faq"><div class="section-head"><div class="eyebrow">Questions</div><h2>FAQ</h2></div><details><summary>What do I receive?</summary><p>Six PDFs and two Excel workbooks: vendor scripts, quickstart guide, ritual sheets, invitation wording, 29 AI prompts, colour palettes, a destination-wedding timeline and a budget calculator.</p></details><details><summary>How do I receive the files?</summary><p>Immediately after completing payment, you are redirected to the download page and receive an email with instant access to all 6 PDFs and 2 Excel workbooks.</p></details><details><summary>Is this specifically for Indian weddings?</summary><p>Yes. The current toolkit is built around Indian wedding planning, with Hindu ritual sheets, INR-based planning and Indian vendor context.</p></details><details><summary>Do I need special software?</summary><p>The PDFs work on standard devices. The workbooks can be opened in Excel and can also be imported into common spreadsheet apps; always verify formulas after conversion.</p></details><details><summary>Does Flash Luxe replace a wedding planner?</summary><p>No. Flash Luxe gives you planning structure and reusable tools. It does not replace professional on-ground judgment, negotiations, design development, hospitality management or execution.</p></details><details><summary>Can I move into a PSPL service later?</summary><p>Yes. Flash Luxe is designed as the first layer of the PSPL path, followed by personalised guidance, consultation and full-service planning where appropriate.</p></details></div><footer style="margin-top:34px"><div class="wrap foot"><div><div class="brand">Flash Luxe</div><div>© 2026 Pankhury Sharma Private Limited. CIN U93090UP2020PTC139611.</div></div><div><a href="/privacy">Privacy</a><a href="/refund">Refund</a><a href="/terms">Terms</a><a id="support-link" href="#support">WhatsApp Support</a></div></div></footer></section>
 </main>
-<footer><div class="wrap foot"><div><div class="brand">Flash Luxe</div><div>© 2026 Pankhury Sharma Private Limited. CIN U93090UP2020PTC139611.</div></div><div><a href="/privacy">Privacy</a><a href="/refund">Refund</a><a href="/terms">Terms</a><a id="support-link" href="#support">WhatsApp Support</a></div></div></footer>
-<div class="sticky" id="sticky"><span><strong>Flash Luxe</strong> · ₹999</span><a class="btn buy-link" href="#buy">Get access</a></div>
+<div class="modal-bg" id="rzp-modal" role="dialog" aria-modal="true" aria-labelledby="rzp-title">
+  <div class="modal-box">
+    <button class="modal-close" id="rzp-close" type="button" aria-label="Close">×</button>
+    <div id="rzp-step-form">
+      <div class="eyebrow">Flash Luxe Starter · ₹999</div>
+      <h3 id="rzp-title">Complete your order</h3>
+      <p style="font-size:.86rem;color:var(--muted);margin:0 0 18px">Enter your details to unlock instant access to all 6 PDFs &amp; 2 Excel workbooks via Razorpay.</p>
+      <div class="modal-err" id="rzp-err"></div>
+      <form id="rzp-form">
+        <div class="field"><label for="rzp-name">Full Name</label><input id="rzp-name" type="text" required placeholder="e.g. Ananya Sharma" /></div>
+        <div class="field"><label for="rzp-email">Email Address</label><input id="rzp-email" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label for="rzp-phone">WhatsApp / Phone Number</label><input id="rzp-phone" type="tel" required placeholder="+91 98765 43210" /></div>
+        <button class="btn btn-primary" id="rzp-pay-btn" type="submit" style="width:100%">Pay ₹999 securely with Razorpay</button>
+      </form>
+      <p class="micro" style="margin:12px 0 0;text-align:center">UPI, Cards, Netbanking &amp; Wallets accepted · Instant download after payment</p>
+    </div>
+    <div id="rzp-step-success" style="display:none">
+      <div class="eyebrow">Payment Verified</div>
+      <h3>Welcome to Flash Luxe</h3>
+      <p style="font-size:.86rem;color:var(--muted);margin:0 0 10px">Payment ID: <strong id="rzp-pay-id"></strong>. Download all 8 files below:</p>
+      <div class="dl-list" id="rzp-dl-list"></div>
+      <a class="btn btn-ghost" href="/hub" style="width:100%;margin-top:8px">Open Interactive Web Hub →</a>
+    </div>
+  </div>
+</div>
 <script>
   const CONFIG = {
     paymentUrl: '', // REQUIRED: Razorpay/checkout URL
@@ -87,12 +166,98 @@
       if (CONFIG.paymentUrl) {
         e.preventDefault();
         window.location.href = CONFIG.paymentUrl;
-      } else if (link.getAttribute('href').includes('configure-payment')) {
+      } else {
         e.preventDefault();
-        alert('Checkout link is not configured yet. Set CONFIG.paymentUrl in the page script.');
+        openCheckoutModal();
       }
     });
     if (CONFIG.paymentUrl) link.href = CONFIG.paymentUrl;
+  });
+
+  // Razorpay Checkout Modal & Order Verification Flow
+  const rzpModal = document.getElementById('rzp-modal');
+  const rzpClose = document.getElementById('rzp-close');
+  const rzpForm = document.getElementById('rzp-form');
+  const rzpErr = document.getElementById('rzp-err');
+  const rzpBtn = document.getElementById('rzp-pay-btn');
+  const rzpStepForm = document.getElementById('rzp-step-form');
+  const rzpStepSuccess = document.getElementById('rzp-step-success');
+
+  function openCheckoutModal() {
+    rzpErr.style.display = 'none';
+    rzpModal.classList.add('open');
+  }
+  function closeCheckoutModal() {
+    rzpModal.classList.remove('open');
+  }
+  rzpClose.addEventListener('click', closeCheckoutModal);
+  rzpModal.addEventListener('click', e => { if (e.target === rzpModal) closeCheckoutModal(); });
+
+  rzpForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    rzpErr.style.display = 'none';
+    const name = document.getElementById('rzp-name').value.trim();
+    const email = document.getElementById('rzp-email').value.trim();
+    const phone = document.getElementById('rzp-phone').value.trim();
+    rzpBtn.disabled = true;
+    rzpBtn.textContent = 'Creating order...';
+
+    try {
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone })
+      });
+      const orderData = await orderRes.json();
+      if (!orderRes.ok) throw new Error(orderData.error || 'Could not start Razorpay checkout');
+      if (typeof window.Razorpay === 'undefined') throw new Error('Razorpay SDK failed to load. Please refresh.');
+
+      const rzp = new window.Razorpay({
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: 'Flash Luxe by PSPL',
+        description: 'Flash Luxe Starter — 8 Wedding Planning Tools',
+        order_id: orderData.orderId,
+        prefill: { name, email, contact: phone },
+        theme: { color: '#9a6e13' },
+        handler: async function (response) {
+          try {
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(response)
+            });
+            const verifyData = await verifyRes.json();
+            if (!verifyRes.ok || !verifyData.verified) {
+              throw new Error(verifyData.error || 'Payment verification failed');
+            }
+            CONFIG.analyticsEvent('flash_luxe_purchase', { value: 999, currency: 'INR', transaction_id: verifyData.paymentId });
+            document.getElementById('rzp-pay-id').textContent = verifyData.paymentId;
+            const dlList = document.getElementById('rzp-dl-list');
+            dlList.innerHTML = verifyData.downloads.map(f =>
+              `<a class="dl-item" href="${f.url}" download><strong>${f.title}</strong><span>${f.type} ↓</span></a>`
+            ).join('');
+            rzpStepForm.style.display = 'none';
+            rzpStepSuccess.style.display = 'block';
+          } catch (err) {
+            rzpErr.textContent = err.message;
+            rzpErr.style.display = 'block';
+          }
+        }
+      });
+      rzp.on('payment.failed', err => {
+        rzpErr.textContent = (err.error && err.error.description) || 'Payment failed. Please try again.';
+        rzpErr.style.display = 'block';
+      });
+      rzp.open();
+    } catch (err) {
+      rzpErr.textContent = err.message;
+      rzpErr.style.display = 'block';
+    } finally {
+      rzpBtn.disabled = false;
+      rzpBtn.textContent = 'Pay ₹999 securely with Razorpay';
+    }
   });
   const support = document.getElementById('support-link');
   if (CONFIG.whatsappNumber) {
@@ -105,12 +270,203 @@
       alert('WhatsApp support number is not configured yet. Set CONFIG.whatsappNumber in the page script.');
     });
   }
-  const sticky = document.getElementById('sticky');
-  const buy = document.getElementById('buy');
-  const observer = new IntersectionObserver(entries => {
-    const buying = entries[0].isIntersecting;
-    sticky.classList.toggle('show', !buying && window.scrollY > 500);
+  // Single-Screen 3D Camera Stage Controller
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const rail = document.getElementById('rail3d');
+  const sceneTag = document.getElementById('scene-tag');
+  const hudLabel = document.getElementById('hud-label');
+  const prevBtn = document.getElementById('prev-scene');
+  const nextBtn = document.getElementById('next-scene');
+  let currentScene = 0;
+  let lastSwitch = 0;
+  let targetCamZ = 0;
+  let camZ = 0;
+
+  scenes.forEach((sc, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'rail-dot' + (i === 0 ? ' active' : '');
+    dot.title = sc.dataset.title || `Scene ${i + 1}`;
+    dot.setAttribute('aria-label', dot.title);
+    dot.addEventListener('click', () => goToScene(i));
+    rail.appendChild(dot);
   });
-  observer.observe(buy);
+  const dots = Array.from(rail.querySelectorAll('.rail-dot'));
+
+  function goToScene(idx) {
+    const next = Math.max(0, Math.min(scenes.length - 1, idx));
+    currentScene = next;
+    targetCamZ = next * 280;
+    scenes.forEach((sc, i) => {
+      sc.dataset.state = i === next ? 'active' : (i < next ? 'prev' : 'next');
+      if (i === next) sc.scrollTop = 0;
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === next));
+    const num = String(next + 1).padStart(2, '0');
+    const tot = String(scenes.length).padStart(2, '0');
+    const title = scenes[next].dataset.title || '';
+    sceneTag.textContent = `${num} / ${tot} · ${title}`;
+    hudLabel.textContent = next === scenes.length - 1 ? `End · ${num} / ${tot}` : `Scroll to fly · ${num} / ${tot}`;
+  }
+
+  document.querySelectorAll('.jump-scene').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      goToScene(Number(el.dataset.scene || 0));
+    });
+  });
+  prevBtn.addEventListener('click', () => goToScene(currentScene - 1));
+  nextBtn.addEventListener('click', () => goToScene(currentScene + 1));
+
+  window.addEventListener('wheel', e => {
+    if (rzpModal.classList.contains('open')) return;
+    const active = scenes[currentScene];
+    const atTop = active.scrollTop <= 2;
+    const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 2;
+    if (e.deltaY > 18 && !atBottom) return;
+    if (e.deltaY < -18 && !atTop) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - lastSwitch < 650 || Math.abs(e.deltaY) < 14) return;
+    lastSwitch = now;
+    if (e.deltaY > 0) goToScene(currentScene + 1);
+    else goToScene(currentScene - 1);
+  }, { passive: false });
+
+  let touchStartY = 0;
+  window.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('touchend', e => {
+    if (rzpModal.classList.contains('open')) return;
+    const dy = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(dy) < 42) return;
+    const active = scenes[currentScene];
+    const atTop = active.scrollTop <= 2;
+    const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 2;
+    if (dy > 0 && atBottom) goToScene(currentScene + 1);
+    else if (dy < 0 && atTop) goToScene(currentScene - 1);
+  }, { passive: true });
+
+  window.addEventListener('keydown', e => {
+    if (rzpModal.classList.contains('open')) return;
+    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goToScene(currentScene + 1); }
+    if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goToScene(currentScene - 1); }
+  });
+
+  // Full-page 3D Animation Engine (Canvas 3D Fly-Through + Card Tilt)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    // Interactive 3D Mouse Tilt on All Cards & Hero Showcase
+    const productCard = document.querySelector('.product');
+    if (productCard) {
+      productCard.classList.add('idle3d');
+      productCard.addEventListener('mousemove', e => {
+        productCard.classList.remove('idle3d');
+        const r = productCard.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        productCard.style.transform = `perspective(1100px) rotateX(${(-y * 12).toFixed(2)}deg) rotateY(${(x * 14).toFixed(2)}deg) translateZ(14px)`;
+      });
+      productCard.addEventListener('mouseleave', () => {
+        productCard.style.transform = '';
+        productCard.classList.add('idle3d');
+      });
+    }
+    document.querySelectorAll('.panel, .tool, .ai-card, .price-card, .path-card').forEach(card => {
+      card.classList.add('card3d');
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const px = ((e.clientX - r.left) / r.width) * 100;
+        const py = ((e.clientY - r.top) / r.height) * 100;
+        const x = px / 100 - 0.5;
+        const y = py / 100 - 0.5;
+        card.style.setProperty('--mx', `${px.toFixed(1)}%`);
+        card.style.setProperty('--my', `${py.toFixed(1)}%`);
+        card.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateZ(10px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // 3D Canvas Golden Fly-Through Frames & Particles
+    const canvas = document.getElementById('bg3d');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, mouseX = 0, mouseY = 0;
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => {
+      mouseX = (e.clientX / W - 0.5) * 2;
+      mouseY = (e.clientY / H - 0.5) * 2;
+    });
+
+    const particles = Array.from({ length: 65 }, () => ({
+      x: (Math.random() - 0.5) * 1900,
+      y: (Math.random() - 0.5) * 1400,
+      z: Math.random() * 1400 + 80,
+      s: Math.random() * 2.6 + 1.1,
+      vy: -(Math.random() * 0.28 + 0.12),
+      a: Math.random() * 0.45 + 0.18
+    }));
+    const frames = Array.from({ length: 9 }, (_, i) => ({
+      x: (i % 2 === 0 ? -1 : 1) * (220 + Math.random() * 480),
+      y: (Math.random() - 0.5) * 800,
+      z: 180 + i * 160,
+      size: 75 + (i % 3) * 48,
+      rx: Math.random() * Math.PI,
+      ry: Math.random() * Math.PI,
+      drx: (Math.random() - 0.5) * 0.006,
+      dry: (Math.random() - 0.5) * 0.008
+    }));
+    const fov = 560;
+    const wrapZ = z => {
+      const depth = 1500;
+      return ((((z - camZ) % depth) + depth) % depth) + 60;
+    };
+    const project = (x, y, z) => {
+      const rz = wrapZ(z);
+      const scale = fov / (fov + rz);
+      return { sx: W / 2 + (x + mouseX * 50) * scale, sy: H / 2 + (y + mouseY * 38) * scale, scale };
+    };
+    const drawFrame3D = f => {
+      f.rx += f.drx; f.ry += f.dry;
+      const hs = f.size;
+      const corners = [[-hs,-hs,0],[hs,-hs,0],[hs,hs,0],[-hs,hs,0]].map(([cx,cy,cz]) => {
+        const y1 = cy * Math.cos(f.rx) - cz * Math.sin(f.rx);
+        const z1 = cy * Math.sin(f.rx) + cz * Math.cos(f.rx);
+        const x2 = cx * Math.cos(f.ry) + z1 * Math.sin(f.ry);
+        const z2 = -cx * Math.sin(f.ry) + z1 * Math.cos(f.ry);
+        return project(f.x + x2, f.y + y1, f.z + z2);
+      });
+      ctx.beginPath();
+      corners.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(184, 134, 11, 0.18)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    };
+    const tick = () => {
+      camZ += (targetCamZ - camZ) * 0.08;
+      ctx.clearRect(0, 0, W, H);
+      frames.forEach(drawFrame3D);
+      particles.forEach(pt => {
+        pt.y += pt.vy;
+        if (pt.y < -700) pt.y = 700;
+        const p = project(pt.x, pt.y, pt.z);
+        if (p.sx >= -20 && p.sx <= W + 20 && p.sy >= -20 && p.sy <= H + 20) {
+          const r = pt.s * p.scale;
+          ctx.fillStyle = `rgba(212, 175, 55, ${pt.a})`;
+          ctx.fillRect(p.sx - r, p.sy - r, r * 2, r * 2);
+        }
+      });
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 </script>
 </body></html>
