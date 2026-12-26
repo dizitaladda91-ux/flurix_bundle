@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#FDFBF8" />
   <title>Flash Luxe — Luxury Indian Wedding Planning Toolkit by PSPL</title>
   <meta name="description" content="Flash Luxe turns PSPL's real-world luxury Indian wedding planning systems into 8 practical tools for couples: vendor scripts, rituals, budgets, timelines, AI prompts and more." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -22,53 +22,51 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <style>
     :root{
-      --ink:#1c1917; --muted:#665e54; --paper:#ffffff; --paper2:#faf7f0;
-      --card:#ffffff; --line:#e4d3ad; --accent:#9a6e13; --accent2:#d4af37;
-      --dark:#1c1917; --white:#fff; --radius:0px; --shadow:0 16px 40px rgba(154,110,19,.08);
+      --ink:#1A1714; --muted:#3D3730; --paper:#FDFBF8; --paper2:#FAF6FA;
+      --card:#FFFFFF; --line:#DFCEE0; --accent:#8B5E8B; --accent2:#C49BC4;
+      --dark:#1A1714; --white:#FDFBF8; --radius:0px; --shadow:0 16px 40px rgba(26,23,20,.07);
     }
     *{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
     a{color:inherit}.wrap{width:min(1280px,calc(100% - 28px));margin:auto}.serif{font-family:"Cormorant Garamond",serif}.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
-    nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(253,251,248,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
     .navin{height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-family:"Cormorant Garamond",serif;font-size:1.45rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.brand small{display:block;font-family:Inter,sans-serif;font-size:.52rem;letter-spacing:.12em;color:var(--muted);margin-top:-4px}
     .nav-right{display:flex;align-items:center;gap:14px}.scene-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:0;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.04em;transition:.2s ease;cursor:pointer}.btn-primary{background:linear-gradient(135deg,#9a6e13,#c59b27);color:var(--white);border-color:#9a6e13}.btn-primary:hover{transform:translateY(-1px);background:linear-gradient(135deg,#825b0e,#b0881e)}.btn-ghost{border-color:var(--accent2);background:var(--white);color:var(--accent)}.btn-ghost:hover{background:var(--paper2)}
-    .hero{padding:52px 0 48px;background:var(--paper)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}.hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(3.1rem,6.5vw,5.8rem);line-height:.94;font-weight:500;margin:12px 0 18px;letter-spacing:-.035em}.hero h1 span{color:var(--accent)}.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:#4f4840;max-width:650px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 16px}.micro{font-size:.78rem;color:var(--muted)}
-    .product{background:linear-gradient(145deg,#fffdf8,#f7ecd5);min-height:440px;border:1px solid var(--accent2);border-radius:0;padding:14px;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-items:center}.product img.hero-img{width:100%;height:420px;object-fit:cover;display:block;border:1px solid var(--line);transform:translateZ(22px);transition:transform .35s ease}.seal{position:absolute;top:22px;right:22px;width:86px;height:86px;border:1px solid var(--accent2);border-radius:0;display:grid;place-items:center;text-align:center;color:var(--accent);font-family:"Cormorant Garamond",serif;font-size:.84rem;line-height:1.1;transform:translateZ(46px);background:rgba(255,255,255,.94);z-index:2}.hero-thumbs{position:absolute;bottom:22px;left:22px;display:flex;gap:6px;z-index:2;transform:translateZ(36px)}.hero-thumb{border:1px solid var(--accent2);background:rgba(255,255,255,.94);padding:5px 10px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);cursor:pointer;font-weight:600}.hero-thumb.active{background:var(--accent);color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:0;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.04em;transition:.2s ease;cursor:pointer}.btn-primary{background:var(--ink);color:var(--white);border-color:var(--ink)}.btn-primary:hover{transform:translateY(-1px);background:#8B5E8B;border-color:#8B5E8B}.btn-ghost{border-color:var(--accent2);background:var(--white);color:var(--ink)}.btn-ghost:hover{background:#F0E6F0}
+    .hero{padding:52px 0 48px;background:var(--paper)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}.hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(3.1rem,6.5vw,5.8rem);line-height:.94;font-weight:500;margin:12px 0 18px;letter-spacing:-.035em}.hero h1 span{color:var(--accent)}.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--muted);max-width:650px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 16px}.micro{font-size:.78rem;color:#8C8278}
+    .hero-float{position:relative;display:flex;align-items:center;justify-content:center;background:transparent;border:none;padding:0;transform-style:preserve-3d;will-change:transform}
+    .hero-float img.hero-img{width:100%;max-height:clamp(310px,48vh,450px);object-fit:contain;display:block;border:none;background:transparent;filter:drop-shadow(0 28px 42px rgba(26,23,20,.16));cursor:pointer}
     .tool[data-preview]{cursor:pointer}.tool-prev{margin-top:auto;padding-top:12px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-    .buy-visual{margin-top:16px;border:1px solid var(--accent2);padding:8px;background:var(--white);box-shadow:var(--shadow)}.buy-visual img{width:100%;max-height:210px;object-fit:cover;display:block}
+    .buy-visual{margin-top:12px;border:1px solid var(--accent2);padding:6px;background:var(--white);box-shadow:var(--shadow)}.buy-visual img{width:100%;max-height:clamp(120px,19vh,185px);object-fit:cover;display:block}
     .preview-box{width:min(860px,100%);background:var(--white);border:1px solid var(--accent2);padding:20px;position:relative;box-shadow:0 28px 70px rgba(28,25,23,.35)}.preview-box img{width:100%;max-height:70vh;object-fit:contain;display:block;border:1px solid var(--line);background:#faf7f0}.preview-bar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
     .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;background:var(--paper2)}.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:center}.trust b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.35rem;color:var(--accent)}.trust span{font-size:.76rem;color:var(--muted)}
-    section{padding:56px 0}.section-head{max-width:720px;margin:0 auto 30px;text-align:center}.section-head h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2.1rem,3.8vw,3.4rem);line-height:1.06;margin:8px 0 12px;font-weight:500}.section-head p{color:var(--muted)}
-    .problem{background:var(--paper2)}.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.panel{background:var(--white);border:1px solid var(--line);border-radius:0;padding:22px;display:flex;flex-direction:column}.panel-thumb{width:100%;height:200px;border:1px solid var(--line);overflow:hidden;margin-bottom:14px;background:var(--paper2)}.panel-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}.panel h3{font-family:"Cormorant Garamond",serif;font-size:1.65rem;margin:0 0 10px}.panel p{color:var(--muted);margin:0}.checks{display:grid;gap:10px;margin-top:16px}.check{display:flex;gap:10px;color:#4a433b;font-size:.92rem}.check:before{content:"✓";color:var(--accent);font-weight:700}
-    .grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.tool{background:var(--card);border:1px solid var(--line);border-radius:0;padding:14px;min-height:190px;display:flex;flex-direction:column}.num{font-family:"Cormorant Garamond",serif;font-size:1.75rem;color:var(--accent2);line-height:1}.tool h3{font-family:"Cormorant Garamond",serif;font-size:1.25rem;line-height:1.12;margin:6px 0 6px}.tool p{font-size:.78rem;color:var(--muted);margin:0}.tag{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-    .tool-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-    .tool-thumb{width:100%;height:96px;border:1px solid var(--line);overflow:hidden;margin-bottom:10px;background:var(--paper2)}
+    section{padding:24px 0}.section-head{max-width:740px;margin:0 auto 14px;text-align:center}.section-head h2{font-family:"Cormorant Garamond",serif;font-size:clamp(1.75rem,3.1vw,2.75rem);line-height:1.06;margin:4px 0 8px;font-weight:500}.section-head p{color:var(--muted);font-size:.9rem;margin:0}
+    .problem{background:var(--paper2)}.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.panel{background:var(--white);border:1px solid var(--line);border-radius:0;padding:16px 20px;display:flex;flex-direction:column}.panel-thumb{width:100%;height:clamp(115px,18vh,170px);border:1px solid var(--line);overflow:hidden;margin-bottom:10px;background:var(--paper2)}.panel-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}.panel h3{font-family:"Cormorant Garamond",serif;font-size:1.45rem;margin:0 0 6px}.panel p{color:var(--muted);margin:0}.checks{display:grid;gap:6px;margin-top:8px}.check{display:flex;gap:8px;color:#4a433b;font-size:.86rem;line-height:1.4}.check:before{content:"✓";color:var(--accent);font-weight:700}
+    .grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.tool{background:var(--card);border:1px solid var(--line);border-radius:0;padding:12px;min-height:0;display:flex;flex-direction:column}.num{font-family:"Cormorant Garamond",serif;font-size:1.55rem;color:var(--accent2);line-height:1}.tool h3{font-family:"Cormorant Garamond",serif;font-size:1.18rem;line-height:1.12;margin:4px 0 4px}.tool p{font-size:.76rem;color:var(--muted);margin:0;line-height:1.38}.tag{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+    .tool-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .tool-thumb{width:100%;height:clamp(62px,10vh,86px);border:1px solid var(--line);overflow:hidden;margin-bottom:8px;background:var(--paper2)}
     .tool-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s ease}
     .tool:hover .tool-thumb img{transform:scale(1.04)}
     .boundary{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.boundary .panel{background:var(--card)}.boundary ul{padding-left:18px;color:var(--muted);margin:8px 0 0}
     .ai{background:var(--paper2);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.ai .section-head p{color:var(--muted)}.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}.ai-card{border:1px solid var(--line);border-radius:0;padding:22px;background:var(--white);display:flex;flex-direction:column}.ai-card h3{font-family:"Cormorant Garamond",serif;font-size:1.5rem;margin:8px 0}.ai-card p{color:var(--muted);font-size:.86rem;margin:0}.ai-card .status{color:var(--accent);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
-    .price-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}.price-copy h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.02;margin:8px 0 14px}.price-copy p{color:var(--muted)}.price-card{background:var(--card);border:1px solid var(--accent2);border-radius:0;padding:26px;box-shadow:var(--shadow)}.price{font-family:"Cormorant Garamond",serif;font-size:3.8rem;color:var(--accent);line-height:1}.value{color:var(--muted);font-size:.82rem}.included{display:grid;gap:8px;margin:18px 0 22px}.included div{padding-bottom:8px;border-bottom:1px solid #f0e6d2;font-size:.88rem}.included div:before{content:"✓";margin-right:9px;color:var(--accent)}
-    .path{background:var(--paper2)}.path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.path-card{background:var(--white);padding:20px;border:1px solid var(--line);border-radius:0;display:flex;flex-direction:column}.path-card.active{background:linear-gradient(145deg,#fffdf8,#f7ecd5);border-color:var(--accent2);color:var(--ink)}.path-card h3{font-family:"Cormorant Garamond",serif;font-size:1.35rem;margin:8px 0 4px}.path-card p{font-size:.78rem;color:var(--muted);margin:8px 0 0}.path-card.active p{color:#4f4840}
+    .price-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}.price-copy h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.02;margin:6px 0 10px}.price-copy p{color:var(--muted);font-size:.9rem}.price-card{background:var(--card);border:1px solid var(--accent2);border-radius:0;padding:20px;box-shadow:var(--shadow)}.price{font-family:"Cormorant Garamond",serif;font-size:3.2rem;color:var(--accent);line-height:1}.value{color:var(--muted);font-size:.8rem}.included{display:grid;gap:6px;margin:12px 0 16px}.included div{padding-bottom:6px;border-bottom:1px solid #f0e6d2;font-size:.84rem}.included div:before{content:"✓";margin-right:9px;color:var(--accent)}
+    .path{background:var(--paper2)}.path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.path-card{background:var(--white);padding:20px;border:1px solid var(--line);border-radius:0;display:flex;flex-direction:column}.path-card.active{background:linear-gradient(145deg,#FAF6FA,#F0E6F0);border-color:var(--accent2);color:var(--ink)}.path-card h3{font-family:"Cormorant Garamond",serif;font-size:1.35rem;margin:8px 0 4px}.path-card p{font-size:.78rem;color:var(--muted);margin:8px 0 0}.path-card.active p{color:#4f4840}
     .faq{max-width:820px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:1.35rem}.faq p{color:var(--muted);font-size:.9rem;margin:10px 0 0}
     footer{background:var(--paper2);color:var(--muted);border-top:1px solid var(--accent2);padding:34px 0;font-size:.75rem}.foot{display:flex;justify-content:space-between;gap:20px;align-items:flex-end}.foot a{margin-left:16px;color:var(--accent);text-decoration:none}
-    .sticky{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:rgba(255,255,255,.97);border:1px solid var(--accent2);backdrop-filter:blur(10px);border-radius:0;padding:10px 12px;align-items:center;justify-content:space-between;color:var(--ink);box-shadow:0 14px 40px rgba(154,110,19,.16)}.sticky .btn{min-height:42px;background:linear-gradient(135deg,#9a6e13,#c59b27);color:var(--white);padding:0 16px}
+    .sticky{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:rgba(253,251,248,.97);border:1px solid var(--accent2);backdrop-filter:blur(10px);border-radius:0;padding:10px 12px;align-items:center;justify-content:space-between;color:var(--ink);box-shadow:0 14px 40px rgba(26,23,20,.14)}.sticky .btn{min-height:42px;background:var(--ink);color:var(--white);padding:0 16px}
     .notice{font-size:.75rem;color:var(--muted);margin-top:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     /* 3D Single-Screen Stage & Camera Transitions */
     #bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
     #stage3d{position:fixed;top:64px;left:0;right:0;bottom:0;z-index:2;perspective:1400px;transform-style:preserve-3d;overflow:hidden}
-    .scene{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:34px 0 76px;display:flex;flex-direction:column;justify-content:flex-start;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s ease;will-change:transform,opacity}
+    .scene{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:18px 0 44px;display:flex;flex-direction:column;justify-content:flex-start;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s ease;will-change:transform,opacity}
     .gsap-on .scene{transition:none}
     .scene[data-state="active"]{opacity:1;transform:translate3d(0,0,0) rotateX(0deg) scale(1);pointer-events:auto;filter:none;z-index:3}
     .scene[data-state="prev"]{opacity:0;transform:translate3d(0,-30px,420px) rotateX(6deg) scale(1.16);pointer-events:none;z-index:4}
     .scene[data-state="next"]{opacity:0;transform:translate3d(0,45px,-680px) rotateX(-8deg) scale(0.8);pointer-events:none;z-index:1}
-    .scene .wrap{width:min(1260px,calc(100% - 64px));margin:auto}
+    .scene .wrap{width:min(1280px,calc(100% - 28px));margin:auto}
     .scene::-webkit-scrollbar{width:4px}.scene::-webkit-scrollbar-thumb{background:var(--accent2)}
     .hero{padding:12px 0 0;background:transparent}.trust{margin-top:24px}
     .problem,.ai,.path{background:rgba(250,247,240,.72);backdrop-filter:blur(8px)}
-    .rail3d{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
-    .rail-dot{width:10px;height:10px;border:1px solid var(--accent2);background:rgba(255,255,255,.85);cursor:pointer;padding:0;transition:transform .25s ease,background .25s ease,width .25s ease}
-    .rail-dot.active{background:var(--accent);border-color:var(--accent);width:22px;transform:translateX(-2px)}
-    .hud3d{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);border:1px solid var(--accent2);padding:6px 12px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(154,110,19,.12)}
+    .hud3d{position:fixed;right:14px;bottom:12px;z-index:55;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);border:1px solid var(--accent2);padding:5px 10px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(154,110,19,.12)}
     .hud-btn{background:transparent;border:1px solid var(--line);color:var(--accent);width:26px;height:26px;cursor:pointer;font-size:.8rem;display:grid;place-items:center}
     .hud-btn:hover{background:var(--paper2)}
     .hero-grid,.problem-grid,.grid8,.boundary,.ai-grid,.price-layout,.path-grid,.trust-grid{transform-style:preserve-3d}
@@ -79,7 +77,7 @@
     .mini:hover{transform:translateZ(28px);border-color:var(--accent2);box-shadow:0 10px 22px rgba(154,110,19,.12)}
     .seal{transform:translateZ(46px);box-shadow:0 12px 26px rgba(154,110,19,.16);animation:seal3d 6s ease-in-out infinite}
     .card3d{position:relative;transform-style:preserve-3d;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,border-color .25s ease;will-change:transform}
-    .card3d::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(212,175,55,.16),transparent 65%)}
+    .card3d::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(139,94,139,.14),transparent 65%)}
     .card3d:hover{border-color:var(--accent2);box-shadow:0 22px 44px rgba(154,110,19,.14)}
     .card3d:hover::after{opacity:1}
     .btn{transform-style:preserve-3d;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
@@ -102,8 +100,8 @@
     .dl-item:hover{border-color:var(--accent);background:#fffdf8}
     .dl-item span{color:var(--accent);font-weight:600;font-size:.74rem;letter-spacing:.08em}
     @media(prefers-reduced-motion:reduce){#bg3d{display:none}.product.idle3d,.seal{animation:none}.reveal3d{opacity:1;transform:none;transition:none}.card3d,.product{transition:none}}
-    @media(max-width:900px){.hero-grid,.price-layout,.problem-grid{grid-template-columns:1fr}.grid8{grid-template-columns:repeat(2,1fr)}.ai-grid,.path-grid{grid-template-columns:repeat(2,1fr)}.trust-grid{grid-template-columns:repeat(2,1fr)}.product{min-height:380px}.hero{padding-top:36px}.nav-cta{display:none}}
-    @media(max-width:560px){.scene .wrap{width:min(100% - 20px,1260px)}.rail3d{display:none}.hud3d{bottom:10px;padding:5px 10px;font-size:.66rem}.hero h1{font-size:2.9rem}.grid8,.ai-grid,.path-grid,.boundary{grid-template-columns:1fr}.hero-actions .btn{width:100%}.product{min-height:300px;padding:16px}.screen{margin-top:30px;padding:16px}.seal{width:70px;height:70px;font-size:.7rem}.trust-grid{gap:10px}.foot{display:block}.foot div:last-child{margin-top:12px}.foot a{margin:0 14px 0 0}}
+    @media(max-width:900px){.hero-grid,.price-layout,.problem-grid{grid-template-columns:1fr}.grid8{grid-template-columns:repeat(2,1fr)}.ai-grid,.path-grid{grid-template-columns:repeat(2,1fr)}.trust-grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:24px}.nav-cta{display:none}}
+    @media(max-width:560px){.scene .wrap{width:min(100% - 16px,1280px)}.hud3d{bottom:10px;padding:5px 10px;font-size:.66rem}.hero h1{font-size:2.9rem}.grid8,.ai-grid,.path-grid,.boundary{grid-template-columns:1fr}.hero-actions .btn{width:100%}.hero-float img.hero-img{max-height:280px}.trust-grid{gap:10px}.foot{display:block}.foot div:last-child{margin-top:12px}.foot a{margin:0 14px 0 0}}
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Product","name":"Flash Luxe Starter","brand":{"@type":"Brand","name":"Pankhury Sharma Private Limited"},"description":"Luxury Indian wedding planning toolkit with 8 practical planning resources.","offers":{"@type":"Offer","priceCurrency":"INR","price":"999","availability":"https://schema.org/InStock","url":"https://pankhurysharma.com/flash-luxe"}}
@@ -112,14 +110,13 @@
 <body>
 <canvas id="bg3d" aria-hidden="true"></canvas>
 <nav><div class="wrap navin"><div class="brand">Flash Luxe<small>by Pankhury Sharma Private Limited</small></div><div class="nav-right"><span class="scene-tag" id="scene-tag">01 / 08 · Overview</span><a class="btn btn-primary nav-cta buy-link" href="#buy">Get Flash Luxe — ₹999</a></div></div></nav>
-<div class="rail3d" id="rail3d" aria-label="3D Scene Navigation"></div>
 <div class="hud3d" id="hud3d">
   <button class="hud-btn" id="prev-scene" type="button" aria-label="Previous scene">↑</button>
   <span id="hud-label">Scroll to fly · 01 / 08</span>
   <button class="hud-btn" id="next-scene" type="button" aria-label="Next scene">↓</button>
 </div>
 <main id="stage3d">
-<section class="scene hero" data-state="active" data-title="Overview"><div class="wrap"><div class="hero-grid"><div><div class="eyebrow">Professional wedding planning, productised</div><h1>Plan with <span>clarity.</span><br>Celebrate with ease.</h1><p class="lead">Flash Luxe turns the systems PSPL uses to think through luxury Indian weddings into 8 practical tools you can use from day one—budgets, timelines, rituals, vendor conversations, invitations and AI prompts.</p><div class="hero-actions"><a class="btn btn-primary buy-link" href="#buy">Get Flash Luxe — ₹999</a><a class="btn btn-ghost jump-scene" data-scene="2" href="#inside">See what’s inside</a></div><p class="micro">One-time purchase · 6 PDFs + 2 Excel workbooks · Built for Indian weddings</p></div><div class="product" aria-label="Flash Luxe product preview"><div class="seal">PSPL<br>Planning<br>System</div><img class="hero-img" id="hero-visual" src="/assets/visuals/toolkit-cover.jpg" alt="The Wedding Planning Toolkit by PSPL" /><div class="hero-thumbs"><button type="button" class="hero-thumb active" data-src="/assets/visuals/toolkit-cover.jpg">Cover</button><button type="button" class="hero-thumb" data-src="/assets/visuals/toolkit-binder.jpg">Inside</button><button type="button" class="hero-thumb" data-src="/assets/visuals/hero-banner.jpg">Bundle</button></div></div></div><div class="trust"><div class="trust-grid"><div><b>8+ years</b><span>hands-on wedding execution</span></div><div><b>8 tools</b><span>designed to be used, not admired</span></div><div><b>Indian-first</b><span>rituals, vendors and INR planning</span></div><div><b>₹999</b><span>one-time launch price</span></div></div></div></div></section>
+<section class="scene hero" data-state="active" data-title="Overview"><div class="wrap"><div class="hero-grid"><div><div class="eyebrow">Professional wedding planning, productised</div><h1>Plan with <span>clarity.</span><br>Celebrate with ease.</h1><p class="lead">Flash Luxe turns the systems PSPL uses to think through luxury Indian weddings into 8 practical tools you can use from day one—budgets, timelines, rituals, vendor conversations, invitations and AI prompts.</p><div class="hero-actions"><a class="btn btn-primary buy-link" href="#buy">Get Flash Luxe — ₹999</a><a class="btn btn-ghost jump-scene" data-scene="2" href="#inside">See what’s inside</a></div><p class="micro">One-time purchase · 6 PDFs + 2 Excel workbooks · Built for Indian weddings</p></div><div class="hero-float" aria-label="Flash Luxe product preview"><img class="hero-img" id="hero-visual" src="/assets/visuals/hero-toolkit-float.jpg" alt="The Wedding Planning Toolkit by PSPL" /></div></div><div class="trust"><div class="trust-grid"><div><b>8+ years</b><span>hands-on wedding execution</span></div><div><b>8 tools</b><span>designed to be used, not admired</span></div><div><b>Indian-first</b><span>rituals, vendors and INR planning</span></div><div><b>₹999</b><span>one-time launch price</span></div></div></div></div></section>
 <section class="scene problem" data-state="next" data-title="Why It Exists"><div class="wrap"><div class="section-head" style="margin-bottom:20px"><div class="eyebrow">Why it exists</div><h2>A beautiful wedding still needs a serious operating system.</h2><p>Most planning stress comes from unclear decisions, fragmented information and conversations that happen too late. Flash Luxe gives you a professional starting structure before the chaos compounds.</p></div><div class="problem-grid"><div class="panel"><div class="panel-thumb"><img src="/assets/visuals/without-system.jpg" alt="Wedding planning without a system" loading="lazy" /></div><h3>Without a system</h3><div class="checks"><div class="check">Budgets move without a live view of the whole wedding.</div><div class="check">Vendor conversations begin before the right questions are clear.</div><div class="check">Rituals, guest movement and hospitality get treated as separate problems.</div><div class="check">Critical decisions stay in WhatsApp threads and memory.</div></div></div><div class="panel"><div class="panel-thumb"><img src="/assets/visuals/with-flash-luxe.jpg" alt="Wedding planning with Flash Luxe" loading="lazy" /></div><h3>With Flash Luxe</h3><div class="checks"><div class="check">You know what to decide first and what can wait.</div><div class="check">You enter vendor conversations with structure and language.</div><div class="check">You can see budget, timeline and ritual needs together.</div><div class="check">You have reusable tools instead of starting from zero each time.</div></div></div></div></div></section>
 <section class="scene" id="inside" data-state="next" data-title="8 Tools"><div class="wrap"><div class="section-head" style="margin-bottom:18px"><div class="eyebrow">Inside Flash Luxe</div><h2>Eight tools. One calmer starting point.</h2><p>Click any tool below to inspect the full-size preview.</p></div><div class="grid8">
 <div class="tool" data-preview="/assets/visuals/vendor-red-flags.png" data-caption="01 · Vendor Red Flag Guide &amp; Script Kit"><div class="tool-top"><div class="tag">PDF</div><div class="num">01</div></div><div class="tool-thumb"><img src="/assets/visuals/vendor-red-flags.png" alt="Luxury Vendor Script Kit preview" loading="lazy" /></div><h3>Luxury Vendor Script Kit</h3><p>Seven vendor-conversation scripts plus a red-flag checklist.</p><div class="tool-prev">Preview page →</div></div>
@@ -243,7 +240,7 @@
         description: 'Flash Luxe Starter — 8 Wedding Planning Tools',
         order_id: orderData.orderId,
         prefill: { name, email, contact: phone },
-        theme: { color: '#9a6e13' },
+        theme: { color: '#8B5E8B' },
         handler: async function (response) {
           try {
             const verifyRes = await fetch('/api/verify-payment', {
@@ -299,7 +296,6 @@
   if (hasGsap && !reduceMotion) document.documentElement.classList.add('gsap-on');
 
   const scenes = Array.from(document.querySelectorAll('.scene'));
-  const rail = document.getElementById('rail3d');
   const sceneTag = document.getElementById('scene-tag');
   const hudLabel = document.getElementById('hud-label');
   const prevBtn = document.getElementById('prev-scene');
@@ -319,25 +315,26 @@
     });
   }
 
-  scenes.forEach((sc, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'rail-dot' + (i === 0 ? ' active' : '');
-    dot.title = sc.dataset.title || `Scene ${i + 1}`;
-    dot.setAttribute('aria-label', dot.title);
-    dot.addEventListener('click', () => goToScene(i));
-    rail.appendChild(dot);
-  });
-  const dots = Array.from(rail.querySelectorAll('.rail-dot'));
-
   function animateSceneChildren(sc) {
     if (!hasGsap || reduceMotion) return;
-    const items = sc.querySelectorAll('.eyebrow, h1, h2, .lead, .panel, .tool, .ai-card, .price-card, .path-card, details, .product');
-    if (!items.length) return;
-    gsap.fromTo(items,
-      { y: 26, z: -55, rotationX: 9, opacity: 0, transformPerspective: 1000 },
-      { y: 0, z: 0, rotationX: 0, opacity: 1, duration: 0.7, stagger: 0.05, ease: 'power3.out', delay: 0.14, overwrite: 'auto' }
-    );
+    const heads = sc.querySelectorAll('.eyebrow, h1, h2, .lead, details');
+    if (heads.length) {
+      gsap.fromTo(heads,
+        { y: 22, z: -45, rotationX: 8, opacity: 0, transformPerspective: 1000 },
+        { y: 0, z: 0, rotationX: 0, opacity: 1, duration: 0.65, stagger: 0.04, ease: 'power3.out', delay: 0.1, overwrite: 'auto' }
+      );
+    }
+    const cards = Array.from(sc.querySelectorAll('.panel, .tool, .ai-card, .price-copy, .price-card, .path-card, .hero-float'));
+    cards.forEach((card, i) => {
+      const fromLeft = card.classList.contains('price-copy') || (cards.length === 3 ? i === 0 : (cards.length === 4 || cards.length === 8 ? (i % 4) < 2 : i % 2 === 0));
+      const fromRight = card.classList.contains('price-card') || card.classList.contains('hero-float') || (cards.length === 3 ? i === 2 : (cards.length === 4 || cards.length === 8 ? (i % 4) >= 2 : i % 2 === 1));
+      const startX = fromLeft && !fromRight ? -110 : (fromRight ? 110 : 0);
+      const startRotY = fromLeft && !fromRight ? 15 : (fromRight ? -15 : 0);
+      gsap.fromTo(card,
+        { x: startX, y: startX === 0 ? 32 : 10, z: -80, rotationY: startRotY, opacity: 0, transformPerspective: 1100 },
+        { x: 0, y: 0, z: 0, rotationY: 0, opacity: 1, duration: 0.85, delay: 0.14 + (i % 4) * 0.05, ease: 'power3.out', overwrite: 'auto' }
+      );
+    });
   }
 
   function goToScene(idx) {
@@ -382,7 +379,6 @@
       });
     }
 
-    dots.forEach((d, i) => d.classList.toggle('active', i === next));
     const num = String(next + 1).padStart(2, '0');
     const tot = String(scenes.length).padStart(2, '0');
     const title = incoming.dataset.title || '';
@@ -505,21 +501,21 @@
   if (!reduceMotion) {
     if (hasGsap) animateSceneChildren(scenes[0]);
 
-    const productCard = document.querySelector('.product');
+    const productCard = document.querySelector('.hero-float');
     if (productCard) {
       if (hasGsap) {
-        gsap.to(productCard, { y: -8, rotationX: 1.5, rotationY: 2.5, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut', transformPerspective: 1100 });
+        gsap.to(productCard, { y: -14, rotationX: 2.5, rotationY: -3.5, rotationZ: 0.8, duration: 3.1, yoyo: true, repeat: -1, ease: 'sine.inOut', transformPerspective: 1100 });
         productCard.addEventListener('mousemove', e => {
           const r = productCard.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width - 0.5;
           const y = (e.clientY - r.top) / r.height - 0.5;
-          gsap.to(productCard, { rotationX: -y * 12, rotationY: x * 14, z: 14, duration: 0.35, ease: 'power2.out', overwrite: 'auto', transformPerspective: 1100 });
+          gsap.to(productCard, { rotationX: -y * 14, rotationY: x * 16, z: 18, duration: 0.35, ease: 'power2.out', overwrite: 'auto', transformPerspective: 1100 });
         });
         productCard.addEventListener('mouseleave', () => {
-          gsap.to(productCard, { rotationX: 0, rotationY: 0, z: 0, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+          gsap.to(productCard, { y: -14, rotationX: 2.5, rotationY: -3.5, rotationZ: 0.8, z: 0, duration: 0.8, ease: 'sine.inOut', overwrite: 'auto' });
         });
       } else {
-        productCard.classList.add('idle3d');
+        productCard.style.animation = 'float3d 6s ease-in-out infinite';
       }
     }
     document.querySelectorAll('.panel, .tool, .ai-card, .price-card, .path-card').forEach(card => {
@@ -605,7 +601,7 @@
       ctx.beginPath();
       corners.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
       ctx.closePath();
-      ctx.strokeStyle = 'rgba(184, 134, 11, 0.18)';
+      ctx.strokeStyle = 'rgba(139, 94, 139, 0.18)';
       ctx.lineWidth = 1;
       ctx.stroke();
     };
@@ -619,7 +615,7 @@
         const p = project(pt.x, pt.y, pt.z);
         if (p.sx >= -20 && p.sx <= W + 20 && p.sy >= -20 && p.sy <= H + 20) {
           const r = pt.s * p.scale;
-          ctx.fillStyle = `rgba(212, 175, 55, ${pt.a})`;
+          ctx.fillStyle = `rgba(196, 155, 196, ${pt.a})`;
           ctx.fillRect(p.sx - r, p.sy - r, r * 2, r * 2);
         }
       });
