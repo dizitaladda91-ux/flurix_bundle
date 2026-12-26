@@ -74,7 +74,28 @@
     .preview-box.full{width:96vw;max-width:1440px;height:92vh;display:flex;flex-direction:column;justify-content:center}.preview-box.full img{max-height:76vh}
     @media(max-width:900px){.ai-stand-items{grid-template-columns:1fr;gap:22px;padding:0 10px}.ai-rail,.ai-frame::before,.ai-frame::after{display:none}.ai-frame,.ai-frame:nth-child(2){margin-top:0}}
     .price-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}.price-copy h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.02;margin:6px 0 10px}.price-copy p{color:var(--muted);font-size:.9rem}.price-card{background:var(--card);border:1px solid var(--accent2);border-radius:0;padding:20px;box-shadow:var(--shadow)}.price{font-family:"Cormorant Garamond",serif;font-size:3.2rem;color:var(--accent);line-height:1}.value{color:var(--muted);font-size:.8rem}.included{display:grid;gap:6px;margin:12px 0 16px}.included div{padding-bottom:6px;border-bottom:1px solid #f0e6d2;font-size:.84rem}.included div:before{content:"✓";margin-right:9px;color:var(--accent)}
-    .path{background:var(--paper2)}.path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.path-card{background:var(--white);padding:20px;border:1px solid var(--line);border-radius:0;display:flex;flex-direction:column}.path-card.active{background:linear-gradient(145deg,#FAF6FA,#F0E6F0);border-color:var(--accent2);color:var(--ink)}.path-card h3{font-family:"Cormorant Garamond",serif;font-size:1.35rem;margin:8px 0 4px}.path-card p{font-size:.78rem;color:var(--muted);margin:8px 0 0}.path-card.active p{color:#4f4840}
+    .path{background:radial-gradient(circle at 50% 25%,#FDFBF8 0%,#F3ECF3 65%,#E8DCE8 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0 88px;overflow:hidden}
+    .path-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:36px;align-items:start;perspective:1200px}
+    .wall-frame{position:relative;background:var(--white);padding:10px;border:1px solid var(--accent2);box-shadow:0 26px 46px rgba(26,23,20,.2);cursor:pointer;transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease}
+    .wall-frame:nth-child(1){transform:rotate(-4deg) translateY(0)}
+    .wall-frame:nth-child(2){transform:rotate(3.5deg) translateY(28px)}
+    .wall-frame:nth-child(3){transform:rotate(-3deg) translateY(8px)}
+    .wall-frame:nth-child(4){transform:rotate(4deg) translateY(34px)}
+    .wall-frame:hover,.wall-frame.open{transform:rotate(0deg) translateY(-10px) scale(1.04);box-shadow:0 34px 60px rgba(26,23,20,.28);z-index:5}
+    .wall-frame img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:1px solid var(--line)}
+    .wall-plaque{padding:10px 4px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+    .wall-plaque h3{font-family:"Cormorant Garamond",serif;font-size:1.2rem;margin:0;color:var(--ink)}
+    .wall-plaque span{font-size:.72rem;font-weight:700;color:var(--accent);white-space:nowrap}
+    .wall-shadow{position:absolute;inset:0;background:rgba(26,23,20,.92);color:var(--white);padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;opacity:0;pointer-events:none;transition:opacity .28s ease;backdrop-filter:blur(4px)}
+    .wall-frame.open .wall-shadow{opacity:1;pointer-events:auto}
+    .wall-shadow .tag{color:var(--accent2);margin-bottom:4px}
+    .wall-shadow h4{font-family:"Cormorant Garamond",serif;font-size:1.45rem;margin:0 0 4px;color:var(--white);font-weight:500}
+    .wall-shadow strong{font-size:1.05rem;color:var(--accent2);margin-bottom:8px;display:block}
+    .wall-shadow p{font-size:.8rem;color:rgba(253,251,248,.88);margin:0 0 14px;line-height:1.45}
+    .wall-fill{background:var(--white);color:var(--ink);border:1px solid var(--accent2);padding:8px 14px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .wall-fill:hover{background:var(--accent);color:var(--white);border-color:var(--accent)}
+    @media(max-width:960px){.path-wall{grid-template-columns:repeat(2,1fr);gap:24px}}
+    @media(max-width:560px){.path-wall{grid-template-columns:1fr;gap:22px}.wall-frame:nth-child(n){transform:none}}
     .faq{max-width:820px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:1.35rem}.faq p{color:var(--muted);font-size:.9rem;margin:10px 0 0}
     footer{background:var(--paper2);color:var(--muted);border-top:1px solid var(--accent2);padding:34px 0;font-size:.75rem}.foot{display:flex;justify-content:space-between;gap:20px;align-items:flex-end}.foot a{margin-left:16px;color:var(--accent);text-decoration:none}
     .sticky{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:rgba(253,251,248,.97);border:1px solid var(--accent2);backdrop-filter:blur(10px);border-radius:0;padding:10px 12px;align-items:center;justify-content:space-between;color:var(--ink);box-shadow:0 14px 40px rgba(26,23,20,.14)}.sticky .btn{min-height:42px;background:var(--ink);color:var(--white);padding:0 16px}
@@ -169,7 +190,30 @@
 </div>
 </div></section>
 <section id="buy"><div class="wrap price-layout"><div class="price-copy"><div class="eyebrow">Starter edition</div><h2>Get the planning system before you need the rescue plan.</h2><p>Use Flash Luxe to create your first structured version of the wedding—then decide what you can own yourself and where professional help is worth paying for.</p><div class="buy-visual"><img src="/assets/visuals/toolkit-binder.jpg" alt="Inside The Wedding Planning Toolkit by PSPL" /></div><p class="notice">Digital toolkit. Please review the <a href="/refund">refund</a> and <a href="/terms">terms</a> pages before purchase.</p></div><div class="price-card"><div class="eyebrow">Launch price</div><div class="price">₹999</div><div class="value">One-time purchase · instant download</div><div class="included"><div>Luxury Vendor Script Kit (7 scripts + checklist)</div><div>Wedding Planning Quickstart Guide</div><div>7 Ritual Cheat Sheets</div><div>Invitation Wording Kit (6 templates + RSVP)</div><div>29 AI Wedding Prompts</div><div>6 Luxury Colour Palettes</div><div>2-Day Destination Wedding Timeline</div><div>Wedding Budget Calculator</div></div><a class="btn btn-primary buy-link" style="width:100%" href="#configure-payment">Get instant access — ₹999</a></div></div></section>
-<section class="path"><div class="wrap"><div class="section-head"><div class="eyebrow">The PSPL path</div><h2>DIY when it makes sense. Escalate when complexity demands it.</h2></div><div class="path-grid"><div class="path-card active"><div class="tag">01</div><h3>Flash Luxe Starter</h3><strong>₹999</strong><p>Structure the wedding yourself.</p></div><div class="path-card"><div class="tag">02</div><h3>Wedding Clarity Session</h3><strong>₹7,999</strong><p>Personalised budget map, vendor review and 30-minute call.</p></div><div class="path-card"><div class="tag">03</div><h3>Private Consultation</h3><strong>₹25K–₹50K</strong><p>Deep strategy for vision, budget and vendor direction.</p></div><div class="path-card"><div class="tag">04</div><h3>Full PSPL Planning</h3><strong>By proposal</strong><p>End-to-end planning, design and execution.</p></div></div></div></section>
+<section class="path"><div class="wrap"><div class="section-head"><div class="eyebrow">The PSPL path</div><h2>DIY when it makes sense. Escalate when complexity demands it.</h2><p>Click any frame on the wall to inspect details and submit an enquiry.</p></div>
+<div class="path-wall">
+  <div class="wall-frame" data-tier="Flash Luxe Starter · ₹999">
+    <img src="/assets/visuals/path-01-starter.jpg" alt="Flash Luxe Starter" loading="lazy" />
+    <div class="wall-plaque"><h3>Flash Luxe Starter</h3><span>₹999</span></div>
+    <div class="wall-shadow"><div class="tag">01 · DIY Toolkit</div><h4>Flash Luxe Starter</h4><strong>₹999</strong><p>6 PDFs &amp; 2 Excel workbooks to structure your Indian wedding yourself.</p><button type="button" class="wall-fill">Fill Form →</button></div>
+  </div>
+  <div class="wall-frame" data-tier="Wedding Clarity Session · ₹7,999">
+    <img src="/assets/visuals/path-02-clarity.jpg" alt="Wedding Clarity Session" loading="lazy" />
+    <div class="wall-plaque"><h3>Wedding Clarity Session</h3><span>₹7,999</span></div>
+    <div class="wall-shadow"><div class="tag">02 · 1-on-1 Session</div><h4>Wedding Clarity Session</h4><strong>₹7,999</strong><p>Personalised budget map, vendor review and a focused 30-minute call.</p><button type="button" class="wall-fill">Fill Form →</button></div>
+  </div>
+  <div class="wall-frame" data-tier="Private Consultation · ₹25K–₹50K">
+    <img src="/assets/visuals/path-03-consultation.jpg" alt="Private Consultation" loading="lazy" />
+    <div class="wall-plaque"><h3>Private Consultation</h3><span>₹25K–₹50K</span></div>
+    <div class="wall-shadow"><div class="tag">03 · Strategy</div><h4>Private Consultation</h4><strong>₹25K–₹50K</strong><p>Deep strategy for vision, budget allocation and vendor direction.</p><button type="button" class="wall-fill">Fill Form →</button></div>
+  </div>
+  <div class="wall-frame" data-tier="Full PSPL Planning · By proposal">
+    <img src="/assets/visuals/path-04-full-pspl.jpg" alt="Full PSPL Planning" loading="lazy" />
+    <div class="wall-plaque"><h3>Full PSPL Planning</h3><span>By proposal</span></div>
+    <div class="wall-shadow"><div class="tag">04 · Full Service</div><h4>Full PSPL Planning</h4><strong>By proposal</strong><p>End-to-end luxury wedding planning, design, hospitality and execution.</p><button type="button" class="wall-fill">Fill Form →</button></div>
+  </div>
+</div>
+</div></section>
 <section><div class="wrap faq"><div class="section-head"><div class="eyebrow">Questions</div><h2>FAQ</h2></div><details><summary>What do I receive?</summary><p>Six PDFs and two Excel workbooks: vendor scripts, quickstart guide, ritual sheets, invitation wording, 29 AI prompts, colour palettes, a destination-wedding timeline and a budget calculator.</p></details><details><summary>How do I receive the files?</summary><p>Immediately after completing payment, you are redirected to the download page and receive an email with instant access to all 6 PDFs and 2 Excel workbooks.</p></details><details><summary>Is this specifically for Indian weddings?</summary><p>Yes. The current toolkit is built around Indian wedding planning, with Hindu ritual sheets, INR-based planning and Indian vendor context.</p></details><details><summary>Do I need special software?</summary><p>The PDFs work on standard devices. The workbooks can be opened in Excel and can also be imported into common spreadsheet apps; always verify formulas after conversion.</p></details><details><summary>Does Flash Luxe replace a wedding planner?</summary><p>No. Flash Luxe gives you planning structure and reusable tools. It does not replace professional on-ground judgment, negotiations, design development, hospitality management or execution.</p></details><details><summary>Can I move into a PSPL service later?</summary><p>Yes. Flash Luxe is designed as the first layer of the PSPL path, followed by personalised guidance, consultation and full-service planning where appropriate.</p></details></div></section>
 </main>
 <footer><div class="wrap foot"><div><div class="brand">Flash Luxe</div><div>© 2026 Pankhury Sharma Private Limited. CIN U93090UP2020PTC139611.</div></div><div><a href="/privacy">Privacy</a><a href="/refund">Refund</a><a href="/terms">Terms</a><a id="support-link" href="#support">WhatsApp Support</a></div></div></footer>
@@ -196,6 +240,30 @@
       <p style="font-size:.86rem;color:var(--muted);margin:0 0 10px">Payment ID: <strong id="rzp-pay-id"></strong>. Download all 8 files below:</p>
       <div class="dl-list" id="rzp-dl-list"></div>
       <a class="btn btn-ghost" href="/hub" style="width:100%;margin-top:8px">Open Interactive Web Hub →</a>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="lead-modal" role="dialog" aria-modal="true" aria-labelledby="lead-title">
+  <div class="modal-box">
+    <button class="modal-close" id="lead-close" type="button" aria-label="Close">×</button>
+    <div id="lead-step-form">
+      <div class="eyebrow" id="lead-tier-label">PSPL Path Enquiry</div>
+      <h3 id="lead-title">Request Callback</h3>
+      <p style="font-size:.86rem;color:var(--muted);margin:0 0 18px">Share your wedding details and the PSPL team will reach out with next steps.</p>
+      <form id="lead-form">
+        <input type="hidden" id="lead-tier" />
+        <div class="field"><label for="lead-name">Full Name</label><input id="lead-name" type="text" required placeholder="e.g. Ananya &amp; Kabir" /></div>
+        <div class="field"><label for="lead-email">Email Address</label><input id="lead-email" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label for="lead-phone">WhatsApp / Phone Number</label><input id="lead-phone" type="tel" required placeholder="+91 98765 43210" /></div>
+        <div class="field"><label for="lead-notes">Wedding City / Month &amp; Notes</label><input id="lead-notes" type="text" placeholder="e.g. Udaipur · Dec 2026 · 200 guests" /></div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Submit Enquiry →</button>
+      </form>
+    </div>
+    <div id="lead-step-done" style="display:none">
+      <div class="eyebrow">Enquiry Received</div>
+      <h3>Thank you!</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin:0 0 16px" id="lead-done-msg"></p>
+      <button class="btn btn-ghost" id="lead-done-close" type="button" style="width:100%">Close</button>
     </div>
   </div>
 </div>
@@ -428,6 +496,54 @@
       }
     });
   });
+  // Wall Frame Click -> Shadow Overlay + Lead Form Modal
+  const leadModal = document.getElementById('lead-modal');
+  const leadForm = document.getElementById('lead-form');
+  const leadStepForm = document.getElementById('lead-step-form');
+  const leadStepDone = document.getElementById('lead-step-done');
+
+  document.querySelectorAll('.wall-frame').forEach(frame => {
+    frame.addEventListener('click', e => {
+      if (e.target.closest('.wall-fill')) return;
+      const wasOpen = frame.classList.contains('open');
+      document.querySelectorAll('.wall-frame.open').forEach(f => f.classList.remove('open'));
+      if (!wasOpen) frame.classList.add('open');
+    });
+  });
+
+  document.querySelectorAll('.wall-fill').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const tier = btn.closest('.wall-frame').dataset.tier || 'PSPL Enquiry';
+      document.getElementById('lead-tier').value = tier;
+      document.getElementById('lead-tier-label').textContent = tier;
+      leadStepForm.style.display = 'block';
+      leadStepDone.style.display = 'none';
+      leadModal.classList.add('open');
+    });
+  });
+
+  document.getElementById('lead-close').addEventListener('click', () => leadModal.classList.remove('open'));
+  document.getElementById('lead-done-close').addEventListener('click', () => leadModal.classList.remove('open'));
+  leadModal.addEventListener('click', e => { if (e.target === leadModal) leadModal.classList.remove('open'); });
+
+  leadForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const tier = document.getElementById('lead-tier').value;
+    const name = document.getElementById('lead-name').value.trim();
+    const phone = document.getElementById('lead-phone').value.trim();
+    const notes = document.getElementById('lead-notes').value.trim();
+    CONFIG.analyticsEvent('flash_luxe_lead_submit', { tier });
+    if (CONFIG.whatsappNumber) {
+      const msg = encodeURIComponent(`Hi PSPL, I'm ${name} (${phone}). Interested in: ${tier}. ${notes}`);
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`, '_blank', 'noopener');
+    }
+    document.getElementById('lead-done-msg').textContent = `We have noted your interest in ${tier}. Our team will connect with you shortly.`;
+    leadStepForm.style.display = 'none';
+    leadStepDone.style.display = 'block';
+    leadForm.reset();
+  });
+
   document.querySelectorAll('.ai-frame[data-preview]').forEach(frame => {
     frame.addEventListener('click', () => {
       const idx = GALLERY.findIndex(g => g.src === frame.dataset.preview);
@@ -546,7 +662,7 @@
           });
           return;
         }
-        const cards = Array.from(sec.querySelectorAll('.panel, .ai-frame, .price-copy, .price-card, .path-card, .hero-float'));
+        const cards = Array.from(sec.querySelectorAll('.panel, .ai-frame, .price-copy, .price-card, .wall-frame, .hero-float'));
         cards.forEach((card, i) => {
           const fromLeft = card.classList.contains('price-copy') || (cards.length === 3 ? i === 0 : (cards.length === 4 || cards.length === 8 ? (i % 4) < 2 : i % 2 === 0));
           const fromRight = card.classList.contains('price-card') || card.classList.contains('hero-float') || (cards.length === 3 ? i === 2 : (cards.length === 4 || cards.length === 8 ? (i % 4) >= 2 : i % 2 === 1));
