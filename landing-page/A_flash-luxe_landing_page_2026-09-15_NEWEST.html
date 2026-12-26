@@ -59,16 +59,20 @@
     @media(max-width:900px){.expect-row{grid-template-columns:1fr;gap:20px}}
     .ai{background:var(--paper2);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.ai .section-head p{color:var(--muted)}
     .ai-stand-wrap{position:relative;max-width:1180px;margin:28px auto 0;perspective:1200px}
-    .ai-stand-items{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 24px;position:relative;z-index:2;align-items:end}
-    .ai-frame{background:var(--white);border:1px solid var(--accent2);padding:10px;cursor:pointer;transform:rotateX(4deg);transform-origin:bottom center;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;box-shadow:0 18px 34px rgba(26,23,20,.14)}
-    .ai-frame:hover{transform:translateY(-14px) rotateX(0deg) scale(1.03);box-shadow:0 28px 50px rgba(139,94,139,.22);border-color:var(--accent)}
+    .ai-rail{height:10px;background:linear-gradient(180deg,#3D3730,#1A1714);border-bottom:2px solid var(--accent2);box-shadow:0 8px 20px rgba(26,23,20,.18);position:relative;z-index:3}
+    .ai-stand-items{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 24px;position:relative;z-index:2;align-items:start}
+    .ai-frame{position:relative;margin-top:46px;background:var(--white);border:1px solid var(--accent2);padding:10px;cursor:pointer;transform-origin:top center;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;box-shadow:0 20px 38px rgba(26,23,20,.14)}
+    .ai-frame:nth-child(2){margin-top:68px}
+    .ai-frame::before{content:"";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);width:2px;height:46px;background:linear-gradient(180deg,#1A1714,#8B5E8B)}
+    .ai-frame:nth-child(2)::before{height:68px}
+    .ai-frame::after{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:10px;height:10px;background:var(--ink);border:2px solid var(--accent2);border-radius:50%}
+    .ai-frame:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 28px 52px rgba(139,94,139,.22);border-color:var(--accent)}
     .ai-frame img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:1px solid var(--line)}
     .ai-frame-meta{padding:12px 4px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}
     .ai-frame-meta h3{font-family:"Cormorant Garamond",serif;font-size:1.3rem;margin:0;color:var(--ink);font-weight:600}
     .ai-frame-meta span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;white-space:nowrap}
-    .ai-shelf{height:22px;margin-top:-6px;background:linear-gradient(180deg,#FAF6FA 0%,#DFCEE0 100%);border:1px solid var(--accent2);box-shadow:0 22px 42px rgba(26,23,20,.18);position:relative;z-index:1;transform:rotateX(35deg);transform-origin:top center}
     .preview-box.full{width:96vw;max-width:1440px;height:92vh;display:flex;flex-direction:column;justify-content:center}.preview-box.full img{max-height:76vh}
-    @media(max-width:900px){.ai-stand-items{grid-template-columns:1fr;gap:18px;padding:0 10px}.ai-shelf{display:none}}
+    @media(max-width:900px){.ai-stand-items{grid-template-columns:1fr;gap:22px;padding:0 10px}.ai-rail,.ai-frame::before,.ai-frame::after{display:none}.ai-frame,.ai-frame:nth-child(2){margin-top:0}}
     .price-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}.price-copy h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.02;margin:6px 0 10px}.price-copy p{color:var(--muted);font-size:.9rem}.price-card{background:var(--card);border:1px solid var(--accent2);border-radius:0;padding:20px;box-shadow:var(--shadow)}.price{font-family:"Cormorant Garamond",serif;font-size:3.2rem;color:var(--accent);line-height:1}.value{color:var(--muted);font-size:.8rem}.included{display:grid;gap:6px;margin:12px 0 16px}.included div{padding-bottom:6px;border-bottom:1px solid #f0e6d2;font-size:.84rem}.included div:before{content:"✓";margin-right:9px;color:var(--accent)}
     .path{background:var(--paper2)}.path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.path-card{background:var(--white);padding:20px;border:1px solid var(--line);border-radius:0;display:flex;flex-direction:column}.path-card.active{background:linear-gradient(145deg,#FAF6FA,#F0E6F0);border-color:var(--accent2);color:var(--ink)}.path-card h3{font-family:"Cormorant Garamond",serif;font-size:1.35rem;margin:8px 0 4px}.path-card p{font-size:.78rem;color:var(--muted);margin:8px 0 0}.path-card.active p{color:#4f4840}
     .faq{max-width:820px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:1.35rem}.faq p{color:var(--muted);font-size:.9rem;margin:10px 0 0}
@@ -147,6 +151,7 @@
 </div></div></section>
 <section class="ai"><div class="wrap"><div class="section-head"><div class="eyebrow">The AI layer</div><h2>AI should reduce decisions—not become another thing to manage.</h2><p>The Starter edition includes 29 tested AI prompts built around real Indian wedding planning. Guided interactive tools are on the way—click any preview on the stand to view full screen.</p></div>
 <div class="ai-stand-wrap">
+  <div class="ai-rail" aria-hidden="true"></div>
   <div class="ai-stand-items">
     <div class="ai-frame" data-preview="/assets/visuals/ai-brief-builder.jpg" data-caption="AI Layer · Wedding Brief Builder (Coming Later)">
       <img src="/assets/visuals/ai-brief-builder.jpg" alt="Wedding Brief Builder preview" loading="lazy" />
@@ -161,7 +166,6 @@
       <div class="ai-frame-meta"><h3>Flash Luxe Copilot</h3><span>Full Screen ↗</span></div>
     </div>
   </div>
-  <div class="ai-shelf" aria-hidden="true"></div>
 </div>
 </div></section>
 <section id="buy"><div class="wrap price-layout"><div class="price-copy"><div class="eyebrow">Starter edition</div><h2>Get the planning system before you need the rescue plan.</h2><p>Use Flash Luxe to create your first structured version of the wedding—then decide what you can own yourself and where professional help is worth paying for.</p><div class="buy-visual"><img src="/assets/visuals/toolkit-binder.jpg" alt="Inside The Wedding Planning Toolkit by PSPL" /></div><p class="notice">Digital toolkit. Please review the <a href="/refund">refund</a> and <a href="/terms">terms</a> pages before purchase.</p></div><div class="price-card"><div class="eyebrow">Launch price</div><div class="price">₹999</div><div class="value">One-time purchase · instant download</div><div class="included"><div>Luxury Vendor Script Kit (7 scripts + checklist)</div><div>Wedding Planning Quickstart Guide</div><div>7 Ritual Cheat Sheets</div><div>Invitation Wording Kit (6 templates + RSVP)</div><div>29 AI Wedding Prompts</div><div>6 Luxury Colour Palettes</div><div>2-Day Destination Wedding Timeline</div><div>Wedding Budget Calculator</div></div><a class="btn btn-primary buy-link" style="width:100%" href="#configure-payment">Get instant access — ₹999</a></div></div></section>
@@ -568,6 +572,11 @@
         productCard.style.animation = 'float3d 6s ease-in-out infinite';
       }
     }
+    document.querySelectorAll('.ai-frame').forEach((frame, i) => {
+      if (hasGsap) {
+        gsap.fromTo(frame, { rotationZ: i % 2 === 0 ? -0.9 : 0.9 }, { rotationZ: i % 2 === 0 ? 0.9 : -0.9, duration: 2.8 + i * 0.35, yoyo: true, repeat: -1, ease: 'sine.inOut', transformOrigin: 'top center' });
+      }
+    });
     document.querySelectorAll('.ai-card, .price-card, .path-card').forEach(card => {
       card.classList.add('card3d');
       card.addEventListener('mousemove', e => {
